@@ -23,6 +23,10 @@ Canvas {
     // once like everything else; nothing behind the widget is sampled.
     property string material: "solid"
     onMaterialChanged: redraw()
+    // How its sheet is edged: "clean", "uneven" (a less steady hand) or
+    // "framed" (the line stands a little inside the cut).
+    property string finish: "clean"
+    onFinishChanged: redraw()
     // Glass: the width of its bright lip, and where along it the glints fall.
     property real lip: 4.6
     property real glint: 0
@@ -74,6 +78,7 @@ Canvas {
         ctx.scale(crisp, crisp);
         ctx.translate(bleed, bleed);
         const pen = new Pencil.Pencil(ctx, seed);
+        pen.finish = finish;
         const outline = sheet ? sheet(pen) : null;
         if (sketch)
             sketch(pen, outline);

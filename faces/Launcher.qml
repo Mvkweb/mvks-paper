@@ -23,6 +23,7 @@ StyledBar {
             crisp: root.crisp
             bleed: root.loose ? 22 : 34
             seed: root.loose ? 41 : 73
+            finish: root.options.edge ?? "clean"
             paper: root.loose ? "#f4f1ec" : "#ece8e2"
 
             // Along the torn top; the page goes on below the screen, for when it

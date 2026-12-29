@@ -16,6 +16,7 @@ Drawing {
     crisp: face.crisp
     bleed: Math.min(30, reach + 4)
     material: face.material
+    finish: face.finish
     transform: Scale { xScale: ground.face.stretchX; yScale: ground.face.stretchY }
     sheet: pen => face.glass ? pen.pane(w, h, corner) : pen.sheet(w, h, ear)
     sketch: (pen, outline) => {

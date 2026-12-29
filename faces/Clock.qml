@@ -40,6 +40,7 @@ Sheet {
         transform: Scale { xScale: root.stretchX; yScale: root.stretchY }
 
         material: root.material
+        finish: root.finish
         // Cut with scissors: long, slightly flat facets instead of a true circle.
         sheet: pen => {
             const r = root.size / 2 - 6, out = [];
@@ -52,9 +53,15 @@ Sheet {
         sketch: (pen, outline) => {
             const s = root.size, c = s / 2, r = c - 6;
             pen.part(1).shadow(outline, 32);
-            pen.part(2).stroke(outline, 2.5, 0.92, 0.5, 0.02);
-            pen.stroke(Pencil.circle(c + 0.8, c + 0.8, r + 0.6, -0.5, 3.4, 26), 1.8, 0.8, 1, 0.3);
-            pen.stroke(Pencil.circle(c, c, r + 1.2, 2.2, 5.1, 30), 0.9, 0.5, 1.4, 0.2);
+            pen.part(2);
+            if (finish === "framed") {
+                pen.trace(Pencil.circle(c, c, r - 6, -0.5, 6.4, 48), 2, 0.88, 2.2);
+            } else {
+                const rim = finish === "uneven" ? line => pen.wander(line, 3) : line => line;
+                pen.stroke(rim(outline), 2.5, 0.92, 0.5, 0.02);
+                pen.stroke(rim(Pencil.circle(c + 0.8, c + 0.8, r + 0.6, -0.5, 3.4, 26)), 1.8, 0.8, 1, 0.3);
+                pen.stroke(rim(Pencil.circle(c, c, r + 1.2, 2.2, 5.1, 30)), 0.9, 0.5, 1.4, 0.2);
+            }
             // A construction circle the ticks are hung on, barely there.
             pen.stroke(Pencil.circle(c, c, r * 0.9, 0.7, 6.7, 40), 0.8, 0.3, 0.8, 0.1);
             for (let i = 0; i < 60; i++) {

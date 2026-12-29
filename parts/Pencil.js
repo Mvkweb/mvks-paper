@@ -76,6 +76,7 @@ class Pencil {
         this.rnd = random(seed);
         this.color = INK;   // white for the lights on a glass sheet
         this.halo = false;  // lay down only the paper around the words
+        this.finish = "clean"; // how sheets are edged: "uneven" and "framed" too
     }
 
     // Start a part that must look the same whatever was drawn before it.
@@ -305,6 +306,43 @@ class Pencil {
         return out;
     }
 
+    // The same line drawn by a less steady hand: pushed off its path by up to
+    // `amount` pixels, now this way, now that.
+    wander(points, amount) {
+        const p = curve(points, 3), n = p.length / 2, off = this.tear(n, 3, amount), out = [];
+        for (let i = 0; i < n; i++) {
+            const a = Math.max(0, i - 1) * 2, b = Math.min(n - 1, i + 1) * 2;
+            const dx = p[b] - p[a], dy = p[b + 1] - p[a + 1], l = Math.hypot(dx, dy) || 1;
+            out.push(p[i * 2] - dy / l * off[i], p[i * 2 + 1] + dx / l * off[i]);
+        }
+        return out;
+    }
+
+    // An uneven line all the way round, gone over once more.
+    trace(points, width, alpha, amount) {
+        this.stroke(this.wander(points, amount), width, alpha, 0.2, 0.01);
+        this.stroke(this.wander(points, amount * 1.25), width * 0.45, alpha * 0.5, 0.2, 0.02);
+    }
+
+    // The framed sheet: its line stands a little inside the cut, and stops at
+    // the folded corner.
+    frame() {
+        const [top, right, foot] = this.edges, q = 3, e = this.ear ? this.ear[2] - this.ear[0] : 0;
+        const x1 = top[0], y1 = top[1], x2 = right[right.length - 2], y2 = foot[1];
+        const d = Math.min(x2 - x1, y2 - y1) < 100 ? 4 : 6;
+        const l = x1 + d, t = y1 + d, r = x2 - d, b = y2 - d, cx = (l + r) / 2, cy = (t + b) / 2;
+        const ring = [r, cy, r, b - q, r - q, b, cx, b, l + q, b, l, b - q, l, cy, l, t + q, l + q, t, cx, t];
+        const all = e ? [r, t + e + 1].concat(ring, [r - e - 1, t]) : [r - q, t, r, t + q].concat(ring, [r - q, t]);
+        // Close together, so the corners stay corners.
+        const line = [];
+        for (let i = 0; i + 3 < all.length; i += 2) {
+            const n = Math.max(1, Math.round(Math.hypot(all[i + 2] - all[i], all[i + 3] - all[i + 1]) / 8));
+            for (let k = 0; k < n; k++)
+                line.push(all[i] + (all[i + 2] - all[i]) * k / n, all[i + 1] + (all[i + 3] - all[i + 1]) * k / n);
+        }
+        this.trace(line.concat(all.slice(-2)), 1.8, 0.85, 2.2);
+    }
+
     // Graphite rubbed around a cut shape so it lifts off the wall: a dark
     // seam on the lower right, then loose diagonal flicks that thin out the
     // further they stray. The inside is lifted clean afterwards.
@@ -350,14 +388,18 @@ class Pencil {
     // Trace the sheet() just cut: sides overshoot their corners, the lower
     // right ones pressed harder and gone over again.
     outline() {
-        this.edges.forEach((side, i) => {
+        const uneven = this.finish === "uneven";
+        if (this.finish === "framed")
+            this.frame();
+        else this.edges.forEach((side, i) => {
             const near = i === 1 || i === 2, n = side.length;
             const run = (from, to, over) => [side[to] + (side[to] - side[from]) * over / 24, side[to + 1] + (side[to + 1] - side[from + 1]) * over / 24];
             for (let pass = 0; pass < (near ? 3 : 2); pass++) {
                 const over = i === 0 && this.ear ? 0 : 2 + this.rnd() * 6, s = pass ? 1.2 : 0.2;
                 const line = run(2, 0, 2 + this.rnd() * 6).concat(side, run(n - 4, n - 2, over));
                 const ox = this.around(s), oy = this.around(s);
-                this.stroke(line.map((v, k) => v + (k % 2 ? oy : ox)), pass ? 1.1 : near ? 2.5 : 1.8,
+                const way = line.map((v, k) => v + (k % 2 ? oy : ox));
+                this.stroke(uneven ? this.wander(way, pass ? 3.6 : 2.8) : way, pass ? 1.1 : near ? 2.5 : 1.8,
                     pass ? 0.5 : near ? 0.9 : 0.72, pass ? 1.1 : 0.4, 0.1);
             }
         });
@@ -388,6 +430,13 @@ class Pencil {
     // Trace a pane: one closed line, gone over again, then pressed harder
     // along the lower right where the glass is thick.
     rim(poly) {
+        if (this.finish === "framed") {
+            this.stroke(poly, 0.8, 0.5, 0.4, 0.02);
+            this.trace(this.inset(poly, 6), 1.7, 0.85, 1.8);
+            return;
+        }
+        if (this.finish === "uneven")
+            poly = this.wander(poly, 2.4);
         const n = poly.length / 2, low = [];
         this.stroke(poly, 1.8, 0.88, 0.4, 0.02);
         this.stroke(poly, 0.8, 0.4, 1.3, 0.05);

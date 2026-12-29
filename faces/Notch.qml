@@ -27,6 +27,7 @@ StyledBar {
             lip: 2.6
             glint: -14
             material: root.options.sheet ?? "solid"
+            finish: root.options.edge ?? "clean"
 
             // The left side, foot, turned corner and right side.
             function sides(pen: var): var {
@@ -48,7 +49,13 @@ StyledBar {
             ink: pen => {
                 const s = sides(pen);
                 pen.part(3);
-                s.forEach((side, i) => {
+                if (finish === "framed") {
+                    // One line inside the slip, up to the turned corner.
+                    pen.trace([5.4, -18, 6.6, foot * 0.5, 9.2, foot - 4.4, w * 0.4, foot - 2.8, w - 7 - ear, foot - 3.6], 1.4, 0.8, 1.4);
+                    pen.trace([w - 7, foot - ear - 1, w - 6, foot * 0.4, w - 4.4, -18], 1.3, 0.8, 1.4);
+                } else s.forEach((side, i) => {
+                    if (finish === "uneven")
+                        side = pen.wander(side, 2);
                     pen.stroke(side, i === 1 ? 1.5 : 1.2, 0.82, 0.35, 0.06);
                     pen.stroke(side.map(v => v + pen.around(0.7)), 0.7, 0.4, 0.5, 0.2);
                 });

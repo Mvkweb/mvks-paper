@@ -73,6 +73,15 @@
           ]
         },
         {
+          "id": "edge",
+          "title": "Edges",
+          "choices": [
+            { "id": "clean", "title": "Clean" },
+            { "id": "uneven", "title": "Uneven" },
+            { "id": "framed", "title": "Framed" }
+          ]
+        },
+        {
           "id": "numbers",
           "title": "Numbers",
           "kinds": ["dial"],

@@ -1,51 +1,51 @@
 # Mvk's Paper
 
-Your [Arctic](https://github.com/Dither-shell/Arctic-shell) desktop widgets, drawn in pencil.
+A plugin for [Arctic](https://github.com/Dither-shell/Arctic-shell) that draws your desktop in pencil on paper.
 
-![The widgets on a grey desktop](assets/cover.webp)
+![Arctic's widgets drawn on paper](assets/cover.webp)
 
-Clock, date, calendar, weather, globe, music cover, lyrics, CPU, GPU, RAM, drives, battery, notes and tasks. Every size and layout of each.
+## What it changes
 
-- **Sheet**: solid paper, tracing paper or glass.
-- **Numbers** on the clock: quarters, hours or ticks.
-- **Words**: lyrics written on the page, or standing up from it in 3D. Turn on "Transparent lyrics" to lose the sheet and keep only the words.
-- The globe turns when you push it, and shows where it is night. Its Clear layout stands on a foot.
-- Music covers are redrawn as pencil sketches.
+- 14 desktop widgets, including the clock, calendar, weather, music, lyrics, notes and system stats.
+- The top bar, notch, sidebar, control panel, dock and launcher.
 
-And the top bar: two strips of torn paper with the clock on a slip between them. Point at the clock and a page slides down with your music, weather, calendar and system on it. If you use the sidebar, that is paper too, with your apps in grey until you point at them.
+Arctic still runs everything. The plugin only changes how it looks.
 
-The control panel (Super+C) slides out as a torn page, with a paper slip for every tile, sliders you fill with pencil, and your inbox.
+## Install
 
-The dock is a torn strip along the bottom, its apps in grey until you point at them. The launcher (Super) comes up from behind it as a page: apps, calculator, clipboard, emoji and wallpapers. Window previews and the music player are loose sheets.
+You need a version of Arctic with plugin API 1.2.
 
-It goes well with light mode: Settings → Appearance → Mode → Light.
+1. Open Settings → Plugins and install Mvk's Paper.
+2. Open its card. Click **Use on all** for the widgets and turn on **Top bar and panels**.
 
-## Use it
+To change one widget only, right-click the desktop, choose Enter Canvas and pick the widget.
 
-1. Settings → Plugins → Mvk's Paper → Install. It needs an Arctic with plugin API 1.2.
-2. Right-click the desktop → Enter Canvas, pick a widget, and choose **Paper** under its style. "Use on every widget" does the rest.
+If you turn the plugin off, everything goes back to the normal look. Your layout and notes stay.
 
-3. For the bar: Settings → Notch → Style → **Paper**.
+## Options
 
-Turn the plugin off or remove it and every widget is back to its normal look, the bar to Drift, with its text, size and place kept.
+| Option | Choices |
+| --- | --- |
+| Sheet | Solid, tracing paper, glass |
+| Edges | Clean, uneven, framed |
+| Numbers (clock) | Quarters, hours, ticks |
+| Words (lyrics) | Written, 3D |
 
-## What it costs
+## Performance
 
-A drawing is made once and stays still until its data changes, so an idle desktop repaints nothing. The code is loaded only while a widget wears the look.
+It runs inside Arctic, not as a second process. Each drawing is painted once and repainted only when its data changes. Nothing loads until you use it.
 
-The lyrics widget uses Arctic's own lookup: it asks lrclib.net for the words, by title and artist, while a lyrics widget is on your desktop. Nothing else goes online.
+The lyrics widget sends the song title and artist to lrclib.net to find the words. The plugin sends nothing else.
 
-## Change it
+## Development
 
 ```bash
-arctic plugins dev .                          # run this folder
-arctic plugins reload mvkweb.mvks-paper       # after an edit
+arctic plugins dev .
+arctic plugins reload mvkweb.mvks-paper
 ```
 
-`faces/` has one file per widget, `parts/Pencil.js` the strokes, `shaders/` the album sketch and the draw-in. After editing a `.frag`, rebuild its `.qsb` with the command at the top of the file. `tools/grain.py` makes `assets/grain.png`, `tools/icons.py` the bar's icons.
+`faces/` has one file per widget or panel. `parts/Pencil.js` draws the strokes. After an Arctic update, follow [UPDATING.md](UPDATING.md).
 
-Arctic changed? [UPDATING.md](UPDATING.md) says how to find out what is new and draw it.
+## License
 
-## Licence
-
-MIT. The handwriting is [Mansalva](https://github.com/carolinashort/mansalva) by Carolina Short, under the SIL Open Font License 1.1 (`assets/Mansalva-OFL.txt`). The map is [Natural Earth](https://www.naturalearthdata.com) 1:50m, public domain.
+MIT. The font is [Mansalva](https://github.com/carolinashort/mansalva) by Carolina Short, under the SIL Open Font License 1.1. The map data is from [Natural Earth](https://www.naturalearthdata.com), public domain.

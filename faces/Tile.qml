@@ -52,6 +52,7 @@ StyledTile {
         crisp: root.crisp
         bleed: 6
         seed: root.seed
+        finish: root.options.edge ?? "clean"
         paper: root.sheet
 
         sheet: root.button && !root.lit || root.bare ? null : pen => root.cut(pen.part(1), 1.5)
@@ -84,6 +85,11 @@ StyledTile {
             if (root.about === "track") {
                 pen.fill(line, Pencil.INK, 0.05);
                 pen.part(2).stroke(line, 0.9, 0.42, 0.5, 0.02);
+                return;
+            }
+            if (finish !== "clean") {
+                const way = finish === "framed" && !root.button ? root.cut(pen.part(1), 4) : line;
+                pen.part(2).trace(way, root.button ? 1 : 1.3, root.button ? 0.62 : 0.72, root.button ? 1.3 : 2);
                 return;
             }
             pen.part(2).stroke(line, root.button ? 1 : 1.15, root.button ? 0.6 : 0.66, 0.4, 0.02);

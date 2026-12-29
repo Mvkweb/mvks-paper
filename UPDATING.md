@@ -44,7 +44,7 @@ It compares Arctic's source with `tools/upstream.json`, the state this plugin wa
 
 - Draw with `parts/Drawing.qml` and `parts/Pencil.js`, never with images. Give each part its own number (`pen.part(3)`) so new data never moves the other lines.
 - Ink `#1f1d1c`, paper `#f8f6f3`, lettering Mansalva. No other colours.
-- Every sheet: solid, tracing and glass. `Sheet.qml` does it for you.
+- Every sheet: solid, tracing and glass, each with clean, uneven and framed edges. `Sheet.qml` with `Ground.qml` does it for you. A sheet drawn on its own passes `finish` to its `Drawing` and traces itself with `pen.outline()`, or handles the three itself as `faces/Notch.qml` does. Torn edges stay as they are.
 - Redraw only when data changes. No timers, no running animation, no live shader sources.
 
 ## 4. Check
@@ -55,7 +55,7 @@ arctic plugins dev .              # run this folder
 arctic plugins reload mvkweb.mvks-paper
 ```
 
-Then look at screenshots of what you changed: each size, the three sheets, the control panel (Super+C) with something switched on, the dock with the launcher up, a light and a dark wallpaper, Arctic in light and dark mode. The log must have no new warnings. An idle desktop must not repaint. Turn the plugin off once: everything has to go back to normal.
+Then look at screenshots of what you changed: each size, the three sheets and the three edges, the control panel (Super+C) with something switched on, the dock with the launcher up, a light and a dark wallpaper, Arctic in light and dark mode. The log must have no new warnings. An idle desktop must not repaint. Turn the plugin off once: everything has to go back to normal.
 
 ## 5. Finish
 

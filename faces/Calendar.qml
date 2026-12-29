@@ -94,6 +94,7 @@ Sheet {
         transform: Scale { xScale: root.stretchX; yScale: root.stretchY }
 
         material: root.material
+        finish: root.finish
         sheet: pen => root.glass ? pen.pane(root.w, root.h, 22) : pen.sheet(root.w, root.h)
         sketch: (pen, outline) => {
             const w = root.w, h = root.h, x = root.gx, gw = root.gw;

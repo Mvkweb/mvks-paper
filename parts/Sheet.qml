@@ -8,6 +8,7 @@ StyledWidget {
     id: face
 
     readonly property string material: options.sheet ?? "solid"
+    readonly property string finish: options.edge ?? "clean"
     readonly property bool glass: material === "glass"
 
     // The size it is laid out at. During an edge drag the item itself springs
