@@ -2,18 +2,18 @@
   "schema": 1,
   "id": "mvkweb.mvks-paper",
   "name": "Mvk's Paper",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "api": "1.2",
-  "description": "Your desktop widgets, drawn in pencil on paper, tracing paper or glass.",
+  "description": "Your desktop widgets, drawn in pencil on paper or in chalk on dark paper.",
   "license": "MIT",
   "author": "Mvk",
   "homepage": "https://github.com/Mvkweb/mvks-paper",
-  "tags": ["widgets", "paper", "sketch", "pencil"],
+  "tags": ["widgets", "paper", "sketch", "pencil", "dark"],
   "capabilities": ["shaders", "media", "stats", "network"],
   "showcase": {
     "accent": "#8f8b86",
     "cover": "assets/cover.webp",
-    "features": ["14 desktop widgets, in every size", "The bar, notch, dock, launcher, sidebar and control panel in paper", "Solid paper, tracing paper or glass", "Album covers redrawn in pencil", "Holds still: nothing repaints at rest"]
+    "features": ["14 desktop widgets, in every size", "The bar, notch, dock, launcher, sidebar and control panel in paper", "Paper Dark: chalk on charcoal, or real black for OLED", "Solid paper, tracing paper or glass", "Album covers redrawn in pencil", "Holds still: nothing repaints at rest"]
   },
   "entry": {},
   "widgetStyles": [
@@ -63,6 +63,16 @@
         "battery": ["meter"]
       },
       "options": [
+        {
+          "id": "colour",
+          "title": "Colour",
+          "choices": [
+            { "id": "white", "title": "White" },
+            { "id": "cream", "title": "Cream" },
+            { "id": "kraft", "title": "Kraft" },
+            { "id": "grey", "title": "Grey" }
+          ]
+        },
         {
           "id": "sheet",
           "title": "Sheet",
@@ -148,6 +158,16 @@
         "battery": ["meter"]
       },
       "options": [
+        {
+          "id": "colour",
+          "title": "Colour",
+          "choices": [
+            { "id": "charcoal", "title": "Charcoal" },
+            { "id": "oled", "title": "OLED" },
+            { "id": "midnight", "title": "Midnight" },
+            { "id": "forest", "title": "Forest" }
+          ]
+        },
         {
           "id": "sheet",
           "title": "Sheet",

@@ -33,6 +33,7 @@ Canvas {
     property real glint: 0
     // The colours it is drawn in, one of Tones.js.
     property var tone: Tones.PAPER
+    onToneChanged: redraw()
     property color paper: tone.sheet
     property var sketch: null
     property var ink: null
@@ -99,7 +100,7 @@ Canvas {
                 [0, 0.55, 1].forEach((at, i) => body.addColorStop(at, tone.pane[i]));
                 pen.fill(outline, body, 1);
             } else {
-                pen.fill(outline, paper, material === "tracing" ? 0.74 : 1);
+                pen.fill(outline, paper, material === "tracing" ? tone.veil : 1);
                 tooth(ctx, "source-atop", (material === "tracing" ? 0.04 : 0.07) * tone.grain);
             }
         }

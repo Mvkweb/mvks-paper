@@ -8,8 +8,9 @@ import "Tones.js" as Tones
 StyledWidget {
     id: face
 
-    // Its colours; the styles on dark paper set their own (faces/dark).
-    property var tone: Tones.PAPER
+    // True in Paper Dark (faces/dark).
+    property bool dark: false
+    readonly property var tone: Tones.pick(dark, options.colour)
     readonly property string material: options.sheet ?? "solid"
     readonly property string finish: options.edge ?? "clean"
     readonly property bool glass: material === "glass"

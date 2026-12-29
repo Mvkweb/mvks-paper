@@ -9,7 +9,9 @@ import "../parts/Pencil.js" as Pencil
 StyledBar {
     id: root
 
-    property var tone: Tones.PAPER
+    // True in Paper Dark (faces/dark).
+    property bool dark: false
+    readonly property var tone: Tones.pick(dark, options.colour)
     Item {
         // The shell widens it for a moment when an app joins.
         transform: Scale { xScale: root.width / Math.max(1, root.boxWidth) }

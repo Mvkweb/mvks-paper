@@ -7,7 +7,9 @@ import "../parts/Tones.js" as Tones
 StyledBar {
     id: root
 
-    property var tone: Tones.PAPER
+    // True in Paper Dark (faces/dark).
+    property bool dark: false
+    readonly property var tone: Tones.pick(dark, options.colour)
     readonly property real half: Math.ceil(boxWidth / 2)
 
     TornStrip {

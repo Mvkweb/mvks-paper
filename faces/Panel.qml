@@ -10,10 +10,12 @@ import "../parts/Pencil.js" as Pencil
 StyledBar {
     id: root
 
-    property var tone: Tones.PAPER
+    // True in Paper Dark (faces/dark).
+    property bool dark: false
+    readonly property var tone: Tones.pick(dark, options.colour)
     // Arctic runs this on the page while the notch opens and closes: pulled
     // down in one go and pencilled in on the way.
-    readonly property url opening: Qt.resolvedUrl(tone.dark ? "../shaders/pull-dark.frag.qsb" : "../shaders/pull.frag.qsb")
+    readonly property url opening: Qt.resolvedUrl(tone === Tones.PAPER ? "../shaders/pull.frag.qsb" : "../shaders/pull-tinted.frag.qsb")
 
     Drawing {
         id: page
