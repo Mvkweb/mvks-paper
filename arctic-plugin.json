@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "id": "mvkweb.mvks-paper",
+  "name": "Mvk's Paper",
+  "version": "1.0.0",
+  "api": "1.2",
+  "description": "Your desktop widgets, drawn in pencil on paper, tracing paper or glass.",
+  "license": "MIT",
+  "author": "Mvk",
+  "homepage": "https://github.com/Mvkweb/mvks-paper",
+  "tags": ["widgets", "paper", "sketch", "pencil"],
+  "capabilities": ["shaders", "media", "stats", "network"],
+  "showcase": {
+    "accent": "#8f8b86",
+    "cover": "assets/cover.webp",
+    "features": ["14 desktop widgets, in every size", "The bar, notch, dock, launcher, sidebar and control panel in paper", "Solid paper, tracing paper or glass", "Album covers redrawn in pencil", "Holds still: nothing repaints at rest"]
+  },
+  "entry": {},
+  "widgetStyles": [
+    {
+      "id": "paper",
+      "title": "Paper",
+      "faces": {
+        "dial": "faces/Clock.qml",
+        "date": "faces/Today.qml",
+        "globe": "faces/Globe.qml",
+        "calendar": "faces/Calendar.qml",
+        "weather": "faces/Weather.qml",
+        "cover": "faces/Cover.qml",
+        "lyrics": "faces/Lyrics.qml",
+        "cpu": "faces/Meter.qml",
+        "gpu": "faces/Meter.qml",
+        "ram": "faces/Meter.qml",
+        "disk": "faces/Storage.qml",
+        "battery": "faces/Battery.qml",
+        "note": "faces/Notes.qml",
+        "todo": "faces/Tasks.qml",
+        "bar": "faces/Bar.qml",
+        "notch": "faces/Notch.qml",
+        "panel": "faces/Panel.qml",
+        "sidebar": "faces/Sidebar.qml",
+        "control": "faces/Control.qml",
+        "tile": "faces/Tile.qml",
+        "dock": "faces/Dock.qml",
+        "launcher": "faces/Launcher.qml"
+      },
+      "bar": {
+        "ink": "#1f1d1c",
+        "font": "assets/Mansalva-Regular.ttf",
+        "fontScale": 1.2,
+        "greyApps": true,
+        "icons": "icons"
+      },
+      "uses": {
+        "date": ["bar"],
+        "globe": ["sunlit", "home"],
+        "lyrics": ["textOnly"],
+        "cover": ["caption", "controls"],
+        "cpu": ["meter"],
+        "gpu": ["vram", "meter"],
+        "ram": ["meter"],
+        "disk": ["meter"],
+        "battery": ["meter"]
+      },
+      "options": [
+        {
+          "id": "sheet",
+          "title": "Sheet",
+          "choices": [
+            { "id": "solid", "title": "Solid" },
+            { "id": "tracing", "title": "Tracing" },
+            { "id": "glass", "title": "Glass" }
+          ]
+        },
+        {
+          "id": "numbers",
+          "title": "Numbers",
+          "kinds": ["dial"],
+          "choices": [
+            { "id": "quarters", "title": "Quarters" },
+            { "id": "hours", "title": "Hours" },
+            { "id": "ticks", "title": "Ticks" }
+          ]
+        },
+        {
+          "id": "words",
+          "title": "Words",
+          "kinds": ["lyrics"],
+          "choices": [
+            { "id": "written", "title": "Written" },
+            { "id": "standing", "title": "3D" }
+          ]
+        }
+      ]
+    }
+  ]
+}

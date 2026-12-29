@@ -1,0 +1,305 @@
+{
+ "api": "1.2",
+ "icons": [
+  "apps",
+  "arctic",
+  "area",
+  "arrow-right",
+  "battery",
+  "bell",
+  "black-sun-with-rays",
+  "bluetooth",
+  "calendar",
+  "camera",
+  "check",
+  "chevron-right",
+  "chip",
+  "clipboard",
+  "clock",
+  "cloud",
+  "coffee",
+  "copy",
+  "crescent-moon",
+  "desktop-computer",
+  "diagonal-cross",
+  "dot",
+  "dot-used",
+  "droplet",
+  "gamepad",
+  "gear",
+  "globe",
+  "high-voltage-sign",
+  "hourglass",
+  "image",
+  "link",
+  "location-pin",
+  "media-next",
+  "media-pause",
+  "media-play",
+  "media-prev",
+  "memory",
+  "microphone",
+  "musical-note",
+  "notch",
+  "notch-cloud",
+  "notch-drizzle",
+  "notch-moon",
+  "notch-rain",
+  "notch-snow",
+  "notch-storm",
+  "notch-sun",
+  "note",
+  "padlock",
+  "pencil",
+  "pin",
+  "pipette",
+  "plus",
+  "power",
+  "record",
+  "repeat",
+  "resize-diagonal",
+  "restore",
+  "ring",
+  "search",
+  "shield",
+  "shield-on",
+  "shuffle",
+  "smile",
+  "snowflake",
+  "speaker-with-cancellation-stroke",
+  "speaker-with-three-sound-waves",
+  "stop",
+  "text",
+  "three-networked-computers",
+  "trash",
+  "umbrella",
+  "wireless",
+  "workspace"
+ ],
+ "parts": [
+  "bar",
+  "notch",
+  "panel",
+  "sidebar",
+  "control",
+  "tile",
+  "dock",
+  "launcher"
+ ],
+ "tiles": [
+  "volume",
+  "bright",
+  "silent",
+  "record",
+  "system",
+  "profile"
+ ],
+ "widgets": {
+  "battery": {
+   "settings": [],
+   "variants": [
+    "card",
+    "chip",
+    "compact",
+    "mini",
+    "slim",
+    "tile"
+   ]
+  },
+  "calendar": {
+   "settings": [
+    "dither",
+    "haze"
+   ],
+   "variants": [
+    "clear",
+    "month",
+    "wide"
+   ]
+  },
+  "cover": {
+   "settings": [
+    "caption",
+    "controls"
+   ],
+   "variants": [
+    "art",
+    "poster",
+    "strip"
+   ]
+  },
+  "cpu": {
+   "settings": [],
+   "variants": [
+    "card",
+    "chip",
+    "compact",
+    "mini",
+    "slim",
+    "tile"
+   ]
+  },
+  "date": {
+   "settings": [
+    "bar",
+    "dither"
+   ],
+   "variants": [
+    "day",
+    "strip",
+    "week"
+   ]
+  },
+  "dial": {
+   "settings": [],
+   "variants": []
+  },
+  "disk": {
+   "settings": [],
+   "variants": [
+    "card",
+    "chip",
+    "compact",
+    "drives",
+    "list",
+    "mini",
+    "parts",
+    "slim",
+    "tile"
+   ]
+  },
+  "globe": {
+   "settings": [
+    "home",
+    "spin",
+    "sunlit"
+   ],
+   "variants": [
+    "clear",
+    "globe",
+    "wide"
+   ]
+  },
+  "gpu": {
+   "settings": [
+    "dither",
+    "vram"
+   ],
+   "variants": [
+    "card",
+    "chip",
+    "compact",
+    "mini",
+    "tile",
+    "wide"
+   ]
+  },
+  "image": {
+   "settings": [],
+   "variants": []
+  },
+  "lyrics": {
+   "settings": [],
+   "variants": [
+    "lines",
+    "player",
+    "quote"
+   ]
+  },
+  "music": {
+   "settings": [],
+   "variants": [
+    "jewel",
+    "turntable"
+   ]
+  },
+  "network": {
+   "settings": [],
+   "variants": [
+    "card",
+    "chip",
+    "compact",
+    "mini",
+    "slim",
+    "tile"
+   ]
+  },
+  "note": {
+   "settings": [],
+   "variants": [
+    "board",
+    "compact"
+   ]
+  },
+  "pixel": {
+   "settings": [
+    "date",
+    "dither",
+    "shadow"
+   ],
+   "variants": [
+    "poster",
+    "row",
+    "stack",
+    "tall"
+   ]
+  },
+  "profile": {
+   "settings": [
+    "actions",
+    "banner"
+   ],
+   "variants": [
+    "badge",
+    "banner",
+    "card",
+    "strip"
+   ]
+  },
+  "prompt": {
+   "settings": [],
+   "variants": []
+  },
+  "ram": {
+   "settings": [],
+   "variants": [
+    "card",
+    "chip",
+    "compact",
+    "mini",
+    "slim",
+    "tile"
+   ]
+  },
+  "sticker": {
+   "settings": [],
+   "variants": []
+  },
+  "timer": {
+   "settings": [],
+   "variants": [
+    "card",
+    "compact"
+   ]
+  },
+  "todo": {
+   "settings": [],
+   "variants": [
+    "compact",
+    "glance",
+    "list"
+   ]
+  },
+  "weather": {
+   "settings": [
+    "sky"
+   ],
+   "variants": [
+    "compact",
+    "forecast",
+    "split",
+    "wide"
+   ]
+  }
+ }
+}

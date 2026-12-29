@@ -1,0 +1,66 @@
+# Keeping up with Arctic
+
+For whoever updates this plugin after Arctic changed, person or agent. Nothing here is urgent: a widget, bar part or icon without a paper drawing shows Arctic's own, so an update never breaks a desktop.
+
+## What follows by itself
+
+| Change in Arctic | What happens here |
+| --- | --- |
+| New or fixed data in a widget (weather, music, CPU, …) | Comes through `qs.plugin`, nothing to do |
+| New button, fix or behaviour in the bar, notch, sidebar, dock, launcher or control panel | It is Arctic's own on our paper, nothing to do |
+| New tile on the control panel | A plain slip with Arctic's words on it, ready to use. A drawing is optional |
+| New setting that only the normal look uses | Hidden while paper is worn, nothing to do |
+| New layout (variant) of a widget we draw | Our face gets it and draws its default, which may fit badly: **draw it** |
+| New widget | Keeps its normal look until it has a face |
+| New icon in the bar | Arctic's own icon, in our ink, until it is drawn |
+
+## 1. See what is new
+
+```bash
+tools/upstream.py /path/to/Arctic-shell
+```
+
+It compares Arctic's source with `tools/upstream.json`, the state this plugin was last drawn against, and lists each difference. "Up to date" means stop here.
+
+## 2. Work through the list
+
+**`new variant 'x' to draw in faces/Y.qml`** Look up its size in `modules/background/Placement.js`, and what it shows in Arctic's own card (`WidgetFace.qml` says which file). Add a branch on `variant` in our face. Keep the same information, laid out for paper. To leave one to Arctic instead, list the ones we do draw under `variants` in `arctic-plugin.json`.
+
+**`new setting 'x'`** If it makes sense on paper, read `settings.x` in the face and add it to `uses` in the manifest. If not, leave it out: the editor hides it.
+
+**`new widget 'x'`** Copy the face closest to it (a reading: `faces/Meter.qml`; writing: `faces/Notes.qml`; a picture: `faces/Cover.qml`), add it to `faces` in the manifest. Its data must come from `qs.plugin`. If that has no source for it, stop and say what is missing.
+
+**`new bar part 'x'`** Copy `faces/Sidebar.qml`, add it to `faces`. Only the surface is ours.
+
+**`new tile 'x'`** Look at it first: the plain slip is often enough. If it has a big size and something to show, add a case to the `source` switch in `faces/Tile.qml` and a small file next to `parts/TileSketch.qml`. Keep the drawing in the lower right, clear of the words.
+
+**`new icon 'x'`** Add a function to `tools/icons.py` (24 x 24, strokes about 1.9 wide), run it, look at it at 18 px.
+
+**`API a -> b`** Read `docs/plugins/api.mdx`. Raise `api` in the manifest only when the plugin uses something from the new version. A new first number means something was removed: fix that before anything else.
+
+**`… is gone`** Delete its code here.
+
+## 3. The look
+
+- Draw with `parts/Drawing.qml` and `parts/Pencil.js`, never with images. Give each part its own number (`pen.part(3)`) so new data never moves the other lines.
+- Ink `#1f1d1c`, paper `#f8f6f3`, lettering Mansalva. No other colours.
+- Every sheet: solid, tracing and glass. `Sheet.qml` does it for you.
+- Redraw only when data changes. No timers, no running animation, no live shader sources.
+
+## 4. Check
+
+```bash
+arctic plugins check .            # must say ok
+arctic plugins dev .              # run this folder
+arctic plugins reload mvkweb.mvks-paper
+```
+
+Then look at screenshots of what you changed: each size, the three sheets, the control panel (Super+C) with something switched on, the dock with the launcher up, a light and a dark wallpaper, Arctic in light and dark mode. The log must have no new warnings. An idle desktop must not repaint. Turn the plugin off once: everything has to go back to normal.
+
+## 5. Finish
+
+```bash
+tools/upstream.py /path/to/Arctic-shell --save
+```
+
+Raise `version` in `arctic-plugin.json`, and add new widgets to `README.md`. Commit and push only when the owner asks.
