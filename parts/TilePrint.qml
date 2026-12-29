@@ -1,4 +1,5 @@
 import QtQuick
+import "Tones.js" as Tones
 
 // The playing cover, copied out in pencil along the top of its tile. It runs
 // out into the paper above the words.
@@ -6,7 +7,8 @@ Item {
     id: root
 
     readonly property var tile: parent?.parent ?? null
-    readonly property color paper: "#faf8f5"
+    readonly property var tone: tile?.tone ?? Tones.PAPER
+    readonly property color paper: tone.slip
 
     anchors.fill: parent
     anchors.margins: 5
@@ -19,6 +21,7 @@ Item {
         picture: root.tile?.picture ?? ""
         crisp: root.tile?.crisp ?? 1
         paper: root.paper
+        tone: root.tone
     }
 
     Rectangle {

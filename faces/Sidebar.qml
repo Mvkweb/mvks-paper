@@ -1,6 +1,7 @@
 import QtQuick
 import qs.plugin
 import "../parts"
+import "../parts/Tones.js" as Tones
 import "../parts/Pencil.js" as Pencil
 
 // The sidebar: a strip of paper up the left of the screen, torn off along its
@@ -8,10 +9,12 @@ import "../parts/Pencil.js" as Pencil
 StyledBar {
     id: root
 
+    property var tone: Tones.PAPER
     Drawing {
         w: root.boxWidth
         h: root.boxHeight
         crisp: root.crisp
+        tone: root.tone
         bleed: 16
         seed: 83
         lip: 2

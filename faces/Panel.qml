@@ -1,6 +1,7 @@
 import QtQuick
 import qs.plugin
 import "../parts"
+import "../parts/Tones.js" as Tones
 import "../parts/Pencil.js" as Pencil
 
 // What the notch opens into: a page pulled out from behind the frame, cut at
@@ -9,9 +10,10 @@ import "../parts/Pencil.js" as Pencil
 StyledBar {
     id: root
 
+    property var tone: Tones.PAPER
     // Arctic runs this on the page while the notch opens and closes: pulled
     // down in one go and pencilled in on the way.
-    readonly property url opening: Qt.resolvedUrl("../shaders/pull.frag.qsb")
+    readonly property url opening: Qt.resolvedUrl(tone.dark ? "../shaders/pull-dark.frag.qsb" : "../shaders/pull.frag.qsb")
 
     Drawing {
         id: page
@@ -19,9 +21,10 @@ StyledBar {
         w: root.boxWidth
         h: root.boxHeight
         crisp: root.crisp
+        tone: root.tone
         bleed: 34
         seed: 61
-        paper: "#ece8e2"
+        paper: root.tone.page
 
         // Left to right along the foot; the top runs on above the screen, for
         // when the page is pulled a little too far.

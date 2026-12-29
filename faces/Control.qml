@@ -1,6 +1,7 @@
 import QtQuick
 import qs.plugin
 import "../parts"
+import "../parts/Tones.js" as Tones
 import "../parts/Pencil.js" as Pencil
 
 // What the control panel lies on: a page pulled out from the edge of the
@@ -9,13 +10,15 @@ import "../parts/Pencil.js" as Pencil
 StyledBar {
     id: root
 
+    property var tone: Tones.PAPER
     Drawing {
         w: root.boxWidth
         h: root.boxHeight
         crisp: root.crisp
+        tone: root.tone
         bleed: 40
         seed: 97
-        paper: "#ece8e2"
+        paper: root.tone.page
 
         readonly property bool flipped: root.side === "left"
         readonly property real step: 4

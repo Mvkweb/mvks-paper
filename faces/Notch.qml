@@ -1,6 +1,7 @@
 import QtQuick
 import qs.plugin
 import "../parts"
+import "../parts/Tones.js" as Tones
 import "../parts/Pencil.js" as Pencil
 
 // The clock's notch: a cut slip hanging from the top of the screen, one corner
@@ -8,6 +9,7 @@ import "../parts/Pencil.js" as Pencil
 StyledBar {
     id: root
 
+    property var tone: Tones.PAPER
     Item {
         width: root.boxWidth
         height: root.boxHeight
@@ -22,6 +24,7 @@ StyledBar {
             w: root.boxWidth
             h: root.boxHeight
             crisp: root.crisp
+            tone: root.tone
             bleed: 16
             seed: 23
             lip: 2.6

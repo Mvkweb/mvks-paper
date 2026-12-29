@@ -1,5 +1,6 @@
 import QtQuick
 import "Pencil.js" as Pencil
+import "Tones.js" as Tones
 
 // The calculator's whiteboard: a frame, a tray with a marker and a sponge on
 // it, and what is left of the sums before this one. The middle stays clean for
@@ -15,9 +16,10 @@ Item {
         w: root.tile?.w ?? 0
         h: root.tile?.h ?? 0
         crisp: root.tile?.crisp ?? 1
+        tone: root.tile?.tone ?? Tones.PAPER
         bleed: 8
         seed: 87
-        paper: "#fdfcfb"
+        paper: tone.board
 
         function box(l: real, t: real, r: real, b: real, round: real): var {
             const p = [];
@@ -30,7 +32,7 @@ Item {
         sketch: (pen, outline) => {
             // Hung a little off the page.
             for (let i = 1; i < 6; i++)
-                pen.fill(outline.map((v, k) => v + (k % 2 ? 0.95 : 0.6) * i), Pencil.INK, 0.06);
+                pen.fill(outline.map((v, k) => v + (k % 2 ? 0.95 : 0.6) * i), tone.shade, 0.06);
             pen.ctx.globalCompositeOperation = "destination-out";
             pen.fill(outline, "black", 1);
             pen.ctx.globalCompositeOperation = "source-over";
@@ -50,7 +52,7 @@ Item {
 
             // The light of a window, on the gloss.
             for (const [x, wide] of [[w * 0.8, 20], [w * 0.8 + 32, 7]])
-                pen.fill([x, 14, x + wide, 14, x + wide - h * 0.4, tray - 13, x - h * 0.4, tray - 13], Pencil.INK, 0.016);
+                pen.fill([x, 14, x + wide, 14, x + wide - h * 0.4, tray - 13, x - h * 0.4, tray - 13], tone.ink, 0.016);
             c.globalAlpha = 1;
         }
         ink: pen => {
@@ -61,7 +63,7 @@ Item {
             pen.part(2).stroke(inner, 1, 0.6, 0.35, 0.02);
             for (const [x, y, dx, dy] of [[2, 2, 1, 1], [w - 2, 2, -1, 1], [2, tray, 1, -1], [w - 2, tray, -1, -1]]) {
                 const p = [x + dx * 1.5, y + dy * 5, x + dx * 5, y + dy * 1.5, x + dx * 23, y + dy * 1.5, x + dx * 23, y + dy * 6.5, x + dx * 6.5, y + dy * 6.5, x + dx * 6.5, y + dy * 23, x + dx * 1.5, y + dy * 23];
-                pen.fill(p, Pencil.INK, 0.62);
+                pen.fill(p, tone.ink, 0.62);
                 pen.hatch(p, -0.98, 2.2, 1.2, 0.6, 0.4);
             }
 
@@ -98,7 +100,7 @@ Item {
         function shelf(pen: var): void {
             const l = w * 0.16, r = w * 0.84, t = tray + 11, b = t + 8;
             const lip = [l, t, r, t, r - 3, b, l + 3, b];
-            pen.fill(lip.map((v, k) => v + (k % 2 ? 3 : 1.5)), Pencil.INK, 0.12);
+            pen.fill(lip.map((v, k) => v + (k % 2 ? 3 : 1.5)), tone.shade, 0.12);
             pen.fill(lip, paper, 1);
             pen.part(3).hatch([l + 3, b - 3.4, r - 3, b - 3.4, r - 3, b, l + 3, b], -0.98, 2.4, 1, 0.5, 0.4);
             pen.part(4).edge(l, t, r, t, 1.5, 0.85, 2, 2);
@@ -113,7 +115,7 @@ Item {
             pen.edge(x, y + 7.5, x + 58, y + 7.5, 1.3, 0.85, 0, 1);
             pen.edge(x, y, x, y + 7.5, 1.2, 0.8, 0, 1);
             const cap = [x + 40, y - 0.8, x + 60, y - 0.4, x + 62, y + 1.6, x + 62, y + 6, x + 60, y + 8, x + 40, y + 8.2];
-            pen.fill(cap, Pencil.INK, 0.82);
+            pen.fill(cap, tone.ink, 0.82);
             pen.edge(x + 6, y + 3.6, x + 30, y + 3.6, 1.1, 0.4, 0, 1);
 
             // The sponge: felt under a wooden back.

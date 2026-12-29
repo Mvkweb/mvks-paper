@@ -1,6 +1,7 @@
 import QtQuick
 import qs.plugin
 import "../parts"
+import "../parts/Tones.js" as Tones
 import "../parts/Pencil.js" as Pencil
 
 // The launcher: a page pulled up from behind the dock, torn along its top. And
@@ -9,6 +10,7 @@ import "../parts/Pencil.js" as Pencil
 StyledBar {
     id: root
 
+    property var tone: Tones.PAPER
     readonly property bool loose: side === ""
 
     Item {
@@ -21,10 +23,11 @@ StyledBar {
             w: root.boxWidth
             h: root.boxHeight
             crisp: root.crisp
+            tone: root.tone
             bleed: root.loose ? 22 : 34
             seed: root.loose ? 41 : 73
             finish: root.options.edge ?? "clean"
-            paper: root.loose ? "#f4f1ec" : "#ece8e2"
+            paper: root.loose ? root.tone.loose : root.tone.page
 
             // Along the torn top; the page goes on below the screen, for when it
             // is pulled a little too far.

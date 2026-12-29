@@ -1,5 +1,6 @@
 import QtQuick
 import "Pencil.js" as Pencil
+import "Tones.js" as Tones
 
 // The last minutes of a meter, in the corner of its tile. Drawn again only
 // when a whole percent of it changed.
@@ -12,6 +13,7 @@ Drawing {
     w: tile?.w ?? 0
     h: tile?.h ?? 0
     crisp: tile?.crisp ?? 1
+    tone: tile?.tone ?? Tones.PAPER
     bleed: 0
     seed: 31
     onTraceChanged: redraw()

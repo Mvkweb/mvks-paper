@@ -35,6 +35,7 @@ Sheet {
         w: root.size
         h: root.size
         crisp: root.crisp
+        tone: root.tone
         bleed: 34
         seed: 73
         transform: Scale { xScale: root.stretchX; yScale: root.stretchY }
@@ -72,8 +73,8 @@ Sheet {
             // Rubbed shade inside the lower right rim, following the light.
             const lens = Pencil.circle(c, c, r * 0.985, -0.35, 2.3, 26)
                 .concat(Pencil.circle(c - r * 0.07, c - r * 0.07, r * 0.965, 1.95, -2.3, 26));
-            pen.hatch(lens, -1.02, 3.2, 1.1, 0.36, 5);
-            pen.hatch(lens, -0.7, 7, 0.9, 0.24, 3);
+            pen.dim(lens, -1.02, 3.2, 1.1, 0.36, 5);
+            pen.dim(lens, -0.7, 7, 0.9, 0.24, 3);
         }
         ink: pen => {
             const s = root.size, c = s / 2, r = c - 6;
@@ -119,6 +120,7 @@ Sheet {
             w: hand.thick * 2
             h: hand.length * 1.2
             crisp: root.crisp
+            tone: root.tone
             bleed: 6
             seed: hand.seed
             x: -w / 2 - bleed
@@ -129,13 +131,13 @@ Sheet {
             }
             sketch: pen => {
                 if (hand.shade)
-                    pen.hatch(outline, 0.55, 2.8, 1.3, 0.55, 1);
+                    pen.dim(outline, 0.55, 2.8, 1.3, 0.55, 1);
             }
             ink: pen => {
                 if (hand.shade)
                     return;
                 const c = w / 2, l = hand.length, t = hand.thick;
-                pen.fill(outline, Pencil.INK, 0.9);
+                pen.fill(outline, root.tone.ink, 0.9);
                 for (let i = 0; i < 3; i++)
                     pen.stroke([c + pen.around(t * 0.18), l * 1.16, c + pen.around(t * 0.6), l * 0.5, c + pen.around(t * 0.12), -l * 0.02 * pen.rnd()], t * 0.34, 0.85, 0.5, 0.12);
             }
@@ -151,6 +153,7 @@ Sheet {
         h: w
         bleed: 2
         crisp: root.crisp
+        tone: root.tone
         seed: 7
         x: (root.width - w) / 2 - bleed
         y: (root.height - h) / 2 - bleed

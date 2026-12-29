@@ -4,6 +4,7 @@
 // drawn on the way with quick strokes from the top left. It goes back up as it
 // is. `source` is the finished page, `sheet` where it lies in it.
 // Build: /usr/lib/qt6/bin/qsb --glsl "100es,120,150" --hlsl 50 --msl 12 -o pull.frag.qsb pull.frag
+// and once more with -D DARK -o pull-dark.frag.qsb, for the page on dark paper.
 
 layout(location = 0) in vec2 qt_TexCoord0;
 layout(location = 0) out vec4 fragColor;
@@ -18,6 +19,13 @@ layout(std140, binding = 0) uniform buf {
 };
 
 layout(binding = 1) uniform sampler2D source;
+
+// The page before anything is on it: `page` in parts/Tones.js.
+#ifdef DARK
+const vec3 PAGE = vec3(0.157, 0.149, 0.141);
+#else
+const vec3 PAGE = vec3(0.925, 0.91, 0.886);
+#endif
 
 const float BAND = 15.0;                      // from one stroke to the next, px
 const vec2 ALONG = vec2(0.559193, -0.829038); // the way the hand goes
@@ -82,7 +90,7 @@ void main() {
         // The page itself is there from the start, up to its edges.
         vec2 edge = min(px, sheet.zw - px);
         float inside = smoothstep(5.0, 13.0, min(edge.x, edge.y));
-        vec3 bare = vec3(0.925, 0.91, 0.886) * (0.985 + 0.02 * grain(floor(px)));
+        vec3 bare = PAGE * (0.985 + 0.02 * grain(floor(px)));
         // Lead still loose at the tip of the stroke.
         float tip = drawn * (1.0 - drawn) * 4.0;
         bare *= 1.0 - 0.22 * tip * step(0.35, grain(floor(px * 0.8) + 3.0));

@@ -129,9 +129,9 @@ Sheet {
         // Under the line, twice, quickly.
         function underline(pen: var, x: real, y: real, long: real): void {
             if (pen.halo) {
-                pen.color = Pencil.SHEET;
+                pen.color = root.tone.sheet;
                 pen.stroke([x - 6, y + 1, x + long * 0.5, y + 2.6, x + long + 9, y + 0.4], 11, 1, 0.8, 0.05);
-                pen.color = Pencil.INK;
+                pen.color = root.tone.ink;
                 return;
             }
             pen.stroke([x - 2, y, x + long * 0.5, y + 1.6, x + long + 5, y - 0.8], 2.2, 0.85, 0.8, 0.25);

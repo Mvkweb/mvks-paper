@@ -1,4 +1,5 @@
 import QtQuick
+import "Tones.js" as Tones
 
 // Under the calculator's answer: two quick strokes of the marker.
 Item {
@@ -10,6 +11,7 @@ Item {
         w: root.tile?.w ?? 0
         h: root.tile?.h ?? 0
         crisp: root.tile?.crisp ?? 1
+        tone: root.tile?.tone ?? Tones.PAPER
         bleed: 4
         seed: 29
         ink: pen => {

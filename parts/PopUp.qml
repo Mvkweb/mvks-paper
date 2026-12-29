@@ -105,7 +105,7 @@ Item {
         ink: pen => {
             const c = pen.ctx, a = root.area, plan = root.layout(pen);
             // Shadows, thrown towards us and to the right.
-            c.fillStyle = Pencil.INK;
+            c.fillStyle = pen.tone.shade;
             c.textAlign = "center";
             c.textBaseline = "alphabetic";
             c.font = plan.size + 'px "Mansalva"';
@@ -113,7 +113,7 @@ Item {
                 for (let i = 0; i < 5; i++) {
                     c.save();
                     c.transform(1, 0, -0.62 - i * 0.012, -0.36 - i * 0.012, root.far.x + 1, row.y + 1);
-                    c.globalAlpha = 0.085;
+                    c.globalAlpha = pen.tone.cast;
                     c.fillText(row.text, 0, 0);
                     c.restore();
                 }
@@ -161,10 +161,10 @@ Item {
                 for (let i = steps; i > 0; i--) {
                     const k = i / steps;
                     at(k);
-                    c.fillStyle = c.strokeStyle = i === steps ? Pencil.INK : i % 3 ? "#55504c" : "#8f8a85";
+                    c.fillStyle = c.strokeStyle = i === steps ? pen.tone.rim : pen.tone.sides[i % 3 ? 0 : 1];
                     c.lineWidth = Math.min(i === steps ? 3.4 : 2, size * 0.05);
                     if (root.bare && i === steps) {
-                        c.strokeStyle = Pencil.SHEET;
+                        c.strokeStyle = pen.tone.sheet;
                         c.lineWidth = 9;
                     }
                     c.strokeText(row.text, 0, 0);
@@ -173,12 +173,12 @@ Item {
                 }
                 // The front, bare paper with an inked edge.
                 at(0);
-                c.strokeStyle = Pencil.INK;
+                c.strokeStyle = pen.tone.rim;
                 c.lineWidth = Math.max(1.7, size * 0.07);
                 c.strokeText(row.text, 0, 0);
                 const face = c.createLinearGradient(0, -size * 0.8, 0, size * 0.1);
-                face.addColorStop(0, "#fffefc");
-                face.addColorStop(1, "#ddd9d4");
+                face.addColorStop(0, pen.tone.front[0]);
+                face.addColorStop(1, pen.tone.front[1]);
                 c.fillStyle = face;
                 c.fillText(row.text, 0, 0);
                 c.restore();

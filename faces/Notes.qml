@@ -102,7 +102,7 @@ Sheet {
                 elide: Text.ElideRight
                 textFormat: Text.PlainText
                 text: parent.title || (root.note ? "Note" : "Notes")
-                color: "#1f1d1c"
+                color: root.tone.ink
                 font { family: hand.name; pixelSize: 18 }
             }
             Text {
@@ -114,7 +114,7 @@ Sheet {
                 wrapMode: Text.Wrap
                 textFormat: Text.PlainText
                 text: parent.body || (root.note ? "" : "Nothing written yet. Pick the Board layout to write.")
-                color: "#1f1d1c"
+                color: root.tone.ink
                 opacity: 0.88
                 lineHeight: 22
                 lineHeightMode: Text.FixedHeight
@@ -141,9 +141,9 @@ Sheet {
                 readOnly: !root.live
                 activeFocusOnPress: root.live
                 maximumLength: 60
-                color: "#1f1d1c"
-                selectionColor: "#c9c4bd"
-                selectedTextColor: "#1f1d1c"
+                color: root.tone.ink
+                selectionColor: root.tone.marked
+                selectedTextColor: root.tone.ink
                 font { family: hand.name; pixelSize: 22 }
                 onTextEdited: root.write({ title: heading.text })
                 Keys.onReturnPressed: text.forceActiveFocus()
@@ -153,7 +153,7 @@ Sheet {
                 anchors.fill: heading
                 visible: !heading.text && !heading.activeFocus
                 text: "Title"
-                color: "#1f1d1c"
+                color: root.tone.ink
                 opacity: 0.35
                 font: heading.font
             }
@@ -184,9 +184,9 @@ Sheet {
                     activeFocusOnPress: root.live
                     wrapMode: TextEdit.Wrap
                     textFormat: TextEdit.PlainText
-                    color: "#1f1d1c"
-                    selectionColor: "#c9c4bd"
-                    selectedTextColor: "#1f1d1c"
+                    color: root.tone.ink
+                    selectionColor: root.tone.marked
+                    selectedTextColor: root.tone.ink
                     font { family: hand.name; pixelSize: 17 }
                     onTextChanged: {
                         if (activeFocus)
@@ -198,7 +198,7 @@ Sheet {
                 Text {
                     visible: !text.text && !text.activeFocus
                     text: "Click and write."
-                    color: "#1f1d1c"
+                    color: root.tone.ink
                     opacity: 0.35
                     font: text.font
                 }

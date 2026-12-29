@@ -17,7 +17,8 @@ ShaderEffect {
     readonly property vector2d resolution: Qt.vector2d(width, height)
     readonly property vector2d center: Qt.vector2d(middle.x, middle.y)
     readonly property real crisp: face.crisp
-    readonly property color ink: "#1f1d1c"
+    readonly property color ink: face.tone.ink
+    readonly property real chalk: face.tone.dark ? 1 : 0
     readonly property real spin: (overhead.lon + turned) * Math.PI / 180
     readonly property real tilt: -(16 + leaned) * Math.PI / 180
     readonly property vector4d sun: at(overhead.lat, overhead.lon, sunlit)

@@ -1,12 +1,10 @@
 .pragma library
+.import "Tones.js" as Tones
 
 // A small drawing hand. Every mark is a filled, tapered
 // shape so its pressure varies along the way, the way graphite does. Marks are
 // seeded: the same widget always comes out as the same drawing, and a repaint
 // for new data never makes the untouched lines jump.
-
-const INK = "#1f1d1c";
-const SHEET = "#f8f6f3";
 
 // Digits as one continuous movement of the pen, in a box 0.6 wide and 1 high.
 const DIGITS = {
@@ -70,11 +68,12 @@ function reversed(p) {
 }
 
 class Pencil {
-    constructor(ctx, seed) {
+    constructor(ctx, seed, tone) {
         this.ctx = ctx;
         this.seed = seed;
         this.rnd = random(seed);
-        this.color = INK;   // white for the lights on a glass sheet
+        this.tone = tone ?? Tones.PAPER;
+        this.color = this.tone.ink; // white for the lights on a glass sheet
         this.halo = false;  // lay down only the paper around the words
         this.finish = "clean"; // how sheets are edged: "uneven" and "framed" too
     }
@@ -191,6 +190,13 @@ class Pencil {
         c.globalAlpha = 1;
     }
 
+    // Hatching for a side the light doesn't reach.
+    dim(poly, angle, gap, width, alpha, ragged) {
+        this.color = this.tone.shade;
+        this.hatch(poly, angle, gap, width, alpha, ragged);
+        this.color = this.tone.ink;
+    }
+
     // Inked numerals: a heavy mark, then two quick corrections over it.
     // Returns the width they took.
     number(text, x, y, height, weight) {
@@ -221,13 +227,13 @@ class Pencil {
         c.textAlign = align ?? "left";
         c.textBaseline = "alphabetic";
         if (this.halo) {
-            c.strokeStyle = SHEET;
+            c.strokeStyle = this.tone.sheet;
             c.lineJoin = "round";
             c.lineWidth = Math.max(6, size * 0.36);
             c.strokeText(value, x, y);
             return;
         }
-        c.fillStyle = INK;
+        c.fillStyle = this.tone.ink;
         c.globalAlpha = alpha ?? 0.9;
         c.fillText(value, x, y);
         c.globalAlpha = 1;
@@ -348,8 +354,9 @@ class Pencil {
     // further they stray. The inside is lifted clean afterwards.
     shadow(poly, reach) {
         const c = this.ctx, n = poly.length / 2;
+        this.color = this.tone.shade;
         for (let i = 0; i < 9; i++)
-            this.fill(poly.map((v, k) => v + (k % 2 ? 0.95 : 0.75) * i), INK, 0.055);
+            this.fill(poly.map((v, k) => v + (k % 2 ? 0.95 : 0.75) * i), this.tone.shade, 0.055 * this.tone.drop);
         let total = 0;
         for (let i = 0; i < n; i++) {
             const a = i * 2, b = (i + 1) % n * 2;
@@ -380,6 +387,7 @@ class Pencil {
         // Kept close to the edge: the darkest pass, where the paper touches.
         const near = poly.map((v, k) => v + (k % 2 ? 4.2 : 3.4));
         this.hatch(near, -0.98, 2.6, 1.1, 0.34, 2);
+        this.color = this.tone.ink;
         c.globalCompositeOperation = "destination-out";
         this.fill(poly, "black", 1);
         c.globalCompositeOperation = "source-over";
@@ -476,12 +484,12 @@ class Pencil {
         c.clip();
         this.stroke(this.inset(poly, wide * 1.85), 0.8, 0.26, 0.7, 0.05);
         this.color = "#ffffff";
-        this.stroke(lip, wide, 0.95, 0.3, 0.02);
+        this.stroke(lip, wide, this.tone.lip, 0.3, 0.02);
         for (const [at, broad] of [[0.34, 0.2], [0.68, 0.07]]) {
             const x = from + size * at, t = size * broad;
-            this.hatch([x + size * 0.62, 0, x + size * 0.62 + t, 0, x + t - size * 0.1, size * 1.24, x - size * 0.1, size * 1.24], -1.05, 2.3, 2, 0.6, 5);
+            this.hatch([x + size * 0.62, 0, x + size * 0.62 + t, 0, x + t - size * 0.1, size * 1.24, x - size * 0.1, size * 1.24], -1.05, 2.3, 2, this.tone.glint, 5);
         }
-        this.color = INK;
+        this.color = this.tone.ink;
         c.restore();
     }
 
@@ -503,7 +511,7 @@ class Pencil {
         const fill = Math.max(0, Math.min(1, level)) * w;
         if (fill > 1) {
             const box = [x, y, x + fill, y, x + fill, y + h, x, y + h];
-            this.fill(box, INK, 0.16);
+            this.fill(box, this.tone.ink, 0.16);
             this.hatch(box, -1.02, 2.4, 1.25, 0.85, 0.8);
             this.hatch(box, -0.5, 4.2, 0.9, 0.5, 0.5);
             this.stroke([x + fill, y - 1.5, x + fill, y + h + 1.5], 1.5, 0.9, 0.2, 0.1);

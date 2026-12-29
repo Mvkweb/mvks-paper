@@ -45,7 +45,7 @@ Sheet {
         function shade(pen: var, i: int, x: real, y: real, bw: real, bh: real): void {
             const box = [x, y, x + bw, y, x + bw, y + bh, x, y + bh];
             if (i === 0) {
-                pen.fill(box, "#1f1d1c", 0.3);
+                pen.fill(box, root.tone.ink, 0.3);
                 pen.hatch(box, -1.02, 2.2, 1.5, 0.95, 0.4);
                 pen.hatch(box, -0.4, 3.4, 1.2, 0.75, 0.4);
             } else if (i === 1) {

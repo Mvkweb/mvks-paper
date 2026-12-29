@@ -101,6 +101,91 @@
           ]
         }
       ]
+    },
+    {
+      "id": "paperDark",
+      "title": "Paper Dark",
+      "faces": {
+        "dial": "faces/dark/Clock.qml",
+        "date": "faces/dark/Today.qml",
+        "globe": "faces/dark/Globe.qml",
+        "calendar": "faces/dark/Calendar.qml",
+        "weather": "faces/dark/Weather.qml",
+        "cover": "faces/dark/Cover.qml",
+        "lyrics": "faces/dark/Lyrics.qml",
+        "cpu": "faces/dark/Meter.qml",
+        "gpu": "faces/dark/Meter.qml",
+        "ram": "faces/dark/Meter.qml",
+        "disk": "faces/dark/Storage.qml",
+        "battery": "faces/dark/Battery.qml",
+        "note": "faces/dark/Notes.qml",
+        "todo": "faces/dark/Tasks.qml",
+        "bar": "faces/dark/Bar.qml",
+        "notch": "faces/dark/Notch.qml",
+        "panel": "faces/dark/Panel.qml",
+        "sidebar": "faces/dark/Sidebar.qml",
+        "control": "faces/dark/Control.qml",
+        "tile": "faces/dark/Tile.qml",
+        "dock": "faces/dark/Dock.qml",
+        "launcher": "faces/dark/Launcher.qml"
+      },
+      "bar": {
+        "ink": "#ece7de",
+        "font": "assets/Mansalva-Regular.ttf",
+        "fontScale": 1.2,
+        "greyApps": true,
+        "icons": "icons-dark"
+      },
+      "uses": {
+        "date": ["bar"],
+        "globe": ["sunlit", "home"],
+        "lyrics": ["textOnly"],
+        "cover": ["caption", "controls"],
+        "cpu": ["meter"],
+        "gpu": ["vram", "meter"],
+        "ram": ["meter"],
+        "disk": ["meter"],
+        "battery": ["meter"]
+      },
+      "options": [
+        {
+          "id": "sheet",
+          "title": "Sheet",
+          "choices": [
+            { "id": "solid", "title": "Solid" },
+            { "id": "tracing", "title": "Tracing" },
+            { "id": "glass", "title": "Glass" }
+          ]
+        },
+        {
+          "id": "edge",
+          "title": "Edges",
+          "choices": [
+            { "id": "clean", "title": "Clean" },
+            { "id": "uneven", "title": "Uneven" },
+            { "id": "framed", "title": "Framed" }
+          ]
+        },
+        {
+          "id": "numbers",
+          "title": "Numbers",
+          "kinds": ["dial"],
+          "choices": [
+            { "id": "quarters", "title": "Quarters" },
+            { "id": "hours", "title": "Hours" },
+            { "id": "ticks", "title": "Ticks" }
+          ]
+        },
+        {
+          "id": "words",
+          "title": "Words",
+          "kinds": ["lyrics"],
+          "choices": [
+            { "id": "written", "title": "Written" },
+            { "id": "standing", "title": "3D" }
+          ]
+        }
+      ]
     }
   ]
 }
