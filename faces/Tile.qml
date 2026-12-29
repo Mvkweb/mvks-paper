@@ -15,7 +15,9 @@ StyledTile {
     // Buttons and marks are smaller marks than cards.
     readonly property bool button: about === "button" || about === "mark" || about === "round"
     readonly property bool round: about === "round"
-    readonly property bool bare: about === "track" || about === "empty" || about === "search"
+    readonly property bool bare: about === "track" || about === "empty" || about === "search" || own
+    // Drawn whole by a part of its own.
+    readonly property bool own: about === "board" || about === "answer"
     readonly property int seed: {
         let n = 7;
         for (const c of about)
@@ -75,7 +77,7 @@ StyledTile {
                 root.patch(pen.part(2), root.cut(pen.part(1), 2), 1);
                 return;
             }
-            if (root.about === "empty")
+            if (root.about === "empty" || root.own)
                 return;
             // What you type stands on a ruled line.
             if (root.about === "search") {
@@ -103,6 +105,7 @@ StyledTile {
         anchors.margins: 3
         radius: root.round ? width / 2 : root.button ? 5 : 8
         color: root.lit ? "#faf8f5" : Pencil.INK
+        visible: !root.own
         opacity: root.hovered ? root.lit ? 0.12 : 0.055 : 0
 
         Behavior on opacity {
@@ -171,6 +174,10 @@ StyledTile {
                 return "../parts/TileGraph.qml";
             case "hero":
                 return "../parts/TileSky.qml";
+            case "board":
+                return "../parts/TileBoard.qml";
+            case "answer":
+                return "../parts/TileUnderline.qml";
             case "media":
                 return String(root.picture) !== "" ? "../parts/TilePrint.qml" : "";
             default:

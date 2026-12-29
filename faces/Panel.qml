@@ -9,6 +9,10 @@ import "../parts/Pencil.js" as Pencil
 StyledBar {
     id: root
 
+    // Arctic runs this on the page while the notch opens and closes: pulled
+    // down in one go and pencilled in on the way.
+    readonly property url opening: Qt.resolvedUrl("../shaders/pull.frag.qsb")
+
     Drawing {
         id: page
 
