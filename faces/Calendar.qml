@@ -89,6 +89,7 @@ Sheet {
         w: root.w
         h: root.h
         crisp: root.crisp
+        tone: root.tone
         bleed: 32
         seed: 29
         transform: Scale { xScale: root.stretchX; yScale: root.stretchY }

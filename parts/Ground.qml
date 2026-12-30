@@ -14,6 +14,7 @@ Drawing {
     w: face.w
     h: face.h
     crisp: face.crisp
+    tone: face.tone
     bleed: Math.min(30, reach + 4)
     material: face.material
     finish: face.finish

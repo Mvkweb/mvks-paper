@@ -4,6 +4,7 @@
 // drawn on the way with quick strokes from the top left. It goes back up as it
 // is. `source` is the finished page, `sheet` where it lies in it.
 // Build: /usr/lib/qt6/bin/qsb --glsl "100es,120,150" --hlsl 50 --msl 12 -o pull.frag.qsb pull.frag
+// and once more with -D TINTED -o pull-tinted.frag.qsb, for paper in other colours.
 
 layout(location = 0) in vec2 qt_TexCoord0;
 layout(location = 0) out vec4 fragColor;
@@ -82,7 +83,15 @@ void main() {
         // The page itself is there from the start, up to its edges.
         vec2 edge = min(px, sheet.zw - px);
         float inside = smoothstep(5.0, 13.0, min(edge.x, edge.y));
-        vec3 bare = vec3(0.925, 0.91, 0.886) * (0.985 + 0.02 * grain(floor(px)));
+#ifdef TINTED
+        // The colour of the page, from along its top where nothing lies on it.
+        vec3 bare = vec3(0.0);
+        for (float i = 0.0; i < 8.0; i += 1.0)
+            bare += texture(source, (sheet.xy + vec2(20.0 + i * 13.0, 18.0 + mod(i, 3.0) * 5.0)) / resolution).rgb * 0.125;
+#else
+        vec3 bare = vec3(0.925, 0.91, 0.886);
+#endif
+        bare *= (0.985 + 0.02 * grain(floor(px)));
         // Lead still loose at the tip of the stroke.
         float tip = drawn * (1.0 - drawn) * 4.0;
         bare *= 1.0 - 0.22 * tip * step(0.35, grain(floor(px * 0.8) + 3.0));

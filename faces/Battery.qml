@@ -47,7 +47,7 @@ Sheet {
                         pen.bar(x + 5 + i * step, y + 5, step - 4, bh - 10, 1);
             } else if (level > 0) {
                 const fill = (bw - 8) * level, box = [x + 4, y + 4, x + 4 + fill, y + 4, x + 4 + fill, y + bh - 4, x + 4, y + bh - 4];
-                pen.fill(box, Pencil.INK, 0.14);
+                pen.fill(box, root.tone.ink, 0.14);
                 pen.hatch(box, -1.02, 2.8, 1.3, 0.85, 1);
                 pen.hatch(box, -0.5, 5, 1, 0.5, 0.8);
             }

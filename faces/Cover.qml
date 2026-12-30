@@ -73,7 +73,7 @@ Sheet {
             pen.part(5);
             for (const side of [-1, 1]) {
                 const cx = x + side * g, t = [cx - side * 6, y - 6.5, cx + side * 4, y, cx - side * 6, y + 6.5];
-                pen.fill(t, "#1f1d1c", 0.88);
+                pen.fill(t, root.tone.ink, 0.88);
                 pen.edge(t[0], t[1], t[2], t[3], 1.4, 0.9, 1, 1);
                 pen.edge(t[2], t[3], t[4], t[5], 1.4, 0.9, 1, 1);
                 pen.stroke([cx + side * 6, y - 7, cx + side * 6.4, y + 7], 2.4, 0.92, 0.2, 0.1);
@@ -84,7 +84,7 @@ Sheet {
                 pen.stroke([x + 4.2, y - 6.5, x + 4, y + 6.5], 3.4, 0.94, 0.2, 0.06);
             } else {
                 const t = [x - 4, y - 7, x + 7.5, y, x - 4, y + 7];
-                pen.fill(t, "#1f1d1c", 0.9);
+                pen.fill(t, root.tone.ink, 0.9);
                 pen.edge(t[0], t[1], t[2], t[3], 1.4, 0.9, 1, 1);
                 pen.edge(t[2], t[3], t[4], t[5], 1.4, 0.9, 1, 1);
             }

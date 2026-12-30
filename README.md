@@ -1,6 +1,6 @@
 # Mvk's Paper
 
-A plugin for [Arctic](https://github.com/Dither-shell/Arctic-shell) that draws your desktop in pencil on paper.
+A plugin for [Arctic](https://github.com/Dither-shell/Arctic-shell) that draws your desktop in pencil on paper, or in chalk on dark paper.
 
 ![Arctic's widgets drawn on paper](assets/cover.webp)
 
@@ -8,6 +8,8 @@ A plugin for [Arctic](https://github.com/Dither-shell/Arctic-shell) that draws y
 
 - 14 desktop widgets, including the clock, calendar, weather, music, lyrics, notes and system stats.
 - The top bar, notch, sidebar, control panel, dock and launcher.
+
+There are two styles, **Paper** and **Paper Dark**. You can use one for everything or mix them, for example a dark bar with light widgets. They don't follow Arctic's dark mode.
 
 Arctic still runs everything. The plugin only changes how it looks.
 
@@ -26,6 +28,8 @@ If you turn the plugin off, everything goes back to the normal look. Your layout
 
 | Option | Choices |
 | --- | --- |
+| Colour (Paper) | White, cream, kraft, grey |
+| Colour (Paper Dark) | Charcoal, OLED (real black), midnight, forest |
 | Sheet | Solid, tracing paper, glass |
 | Edges | Clean, uneven, framed |
 | Numbers (clock) | Quarters, hours, ticks |
@@ -44,7 +48,7 @@ arctic plugins dev .
 arctic plugins reload mvkweb.mvks-paper
 ```
 
-`faces/` has one file per widget or panel. `parts/Pencil.js` draws the strokes. After an Arctic update, follow [UPDATING.md](UPDATING.md).
+`faces/` has one file per widget or panel. `parts/Pencil.js` draws the strokes and `parts/Tones.js` has the colours. `faces/dark/` holds Paper Dark: the same faces with `dark` set. After an Arctic update, follow [UPDATING.md](UPDATING.md).
 
 ## License
 

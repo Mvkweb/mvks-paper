@@ -1,5 +1,6 @@
 import QtQuick
 import "Pencil.js" as Pencil
+import "Tones.js" as Tones
 
 // Night light: a sun over two ridges. It comes up when the light goes on and
 // sinks as the screen gets warmer. Two finished drawings, one slid behind the
@@ -8,6 +9,7 @@ Item {
     id: root
 
     readonly property var tile: parent?.parent ?? null
+    readonly property var tone: tile?.tone ?? Tones.PAPER
     readonly property real w: tile?.w ?? 0
     readonly property real h: tile?.h ?? 0
     readonly property real lit: tile?.values[0] ?? 0
@@ -27,6 +29,7 @@ Item {
         w: root.r * 2 + 8
         h: root.r * 2 + 8
         crisp: root.tile?.crisp ?? 1
+        tone: root.tile?.tone ?? Tones.PAPER
         bleed: 0
         seed: 5
         opacity: 0.35 + 0.65 * root.lit
@@ -44,6 +47,7 @@ Item {
         w: root.w
         h: root.h
         crisp: root.tile?.crisp ?? 1
+        tone: root.tile?.tone ?? Tones.PAPER
         bleed: 0
         seed: 11
         ink: pen => {
@@ -57,8 +61,8 @@ Item {
                 return p;
             };
             const far = ridge(13, 0, 6), near = ridge(8, 26, 15), foot = p => p.concat([w, h, p[0], h]);
-            for (const [line, gap, shade] of [[far, 3.8, 0.42], [near, 2.7, 0.7]]) {
-                pen.fill(foot(line), "#faf8f5", 1);
+            for (const [line, gap, shade] of (tone.dark ? [[far, 3.4, 0.5], [near, 5, 0.26]] : [[far, 3.8, 0.42], [near, 2.7, 0.7]])) {
+                pen.fill(foot(line), tone.slip, 1);
                 pen.hatch(foot(line), -0.98, gap, 1.1, shade, 0.4);
                 pen.stroke(line, 1.6, 0.8, 0.4, 0.1);
             }
@@ -73,8 +77,8 @@ Item {
         height: root.h - y - 5
         gradient: Gradient {
             orientation: Gradient.Horizontal
-            GradientStop { position: 0.36; color: "#faf8f5" }
-            GradientStop { position: 1; color: "#00faf8f5" }
+            GradientStop { position: 0.36; color: root.tone.slip }
+            GradientStop { position: 1; color: Qt.alpha(root.tone.slip, 0) }
         }
     }
 }

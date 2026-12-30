@@ -59,8 +59,9 @@ Item {
             layer.textureSize: Qt.size(Math.ceil(picture.frame.width * picture.face.crisp), Math.ceil(picture.frame.height * picture.face.crisp))
             property var source: cropped
             property vector2d resolution: Qt.vector2d(picture.frame.width * picture.face.crisp, picture.frame.height * picture.face.crisp)
-            property color ink: "#1f1d1c"
-            property color paper: "#f8f6f3"
+            property color ink: picture.face.tone.ink
+            property color paper: picture.face.tone.sheet
+            property real chalk: picture.face.tone.dark ? 1 : 0
             fragmentShader: Qt.resolvedUrl("../shaders/sketch.frag.qsb")
         }
     }

@@ -50,9 +50,11 @@ function cloud(pen, x, y, w, dark) {
     c.globalCompositeOperation = "destination-out";
     pen.fill(shape, "black", 1);
     c.globalCompositeOperation = "source-over";
-    const belly = top.map((v, i) => i % 2 ? Math.max(v + h * 0.12, floor - h * (dark ? 0.62 : 0.34)) : v).concat([x + w, floor, x, floor]);
-    pen.hatch(belly, -1.02, Math.max(2.6, w * 0.035), 1.4, dark ? 0.8 : 0.6, 1.5);
-    if (dark)
+    // The pencil shades its belly, chalk catches the light on its back.
+    const chalk = pen.tone.dark;
+    const belly = chalk ? top.concat(top.map((v, i) => i % 2 ? Math.min(floor, v + h * (dark ? 0.16 : 0.42)) : v).reduce((all, v, i, l) => i % 2 ? [l[i - 1], v].concat(all) : all, [])) : top.map((v, i) => i % 2 ? Math.max(v + h * 0.12, floor - h * (dark ? 0.62 : 0.34)) : v).concat([x + w, floor, x, floor]);
+    pen.hatch(belly, -1.02, Math.max(2.6, w * (chalk && !dark ? 0.028 : 0.035)), 1.4, dark ? 0.8 : chalk ? 0.9 : 0.6, 1.5);
+    if (dark && !chalk)
         pen.hatch(belly, -0.5, Math.max(4, w * 0.06), 1, 0.45, 1);
     pen.stroke(top, 2.7, 0.96, 0.5, 0.05);
     pen.stroke(top.map((v, i) => v + (i % 2 ? -1.1 : 0.9)), 1, 0.5, 0.9, 0.15);
@@ -78,7 +80,7 @@ function fall(pen, x, y, w, h, snow) {
 
 function bolt(pen, x, y, s) {
     const p = [x + s * 0.3, y, x - s * 0.18, y + s * 0.62, x + s * 0.1, y + s * 0.6, x - s * 0.16, y + s * 1.2, x + s * 0.44, y + s * 0.42, x + s * 0.14, y + s * 0.44, x + s * 0.44, y];
-    pen.fill(p, Pencil.INK, 0.88);
+    pen.fill(p, pen.tone.ink, 0.88);
     for (let i = 0; i < p.length - 2; i += 2)
         pen.edge(p[i], p[i + 1], p[i + 2], p[i + 3], 1.4, 0.9, 1, 1);
 }
@@ -101,7 +103,11 @@ function mountains(pen, x, y, w, h) {
         // The side away from the light, below a ragged snow line.
         const snow = [px, py, px + run * 0.42, py + drop * 0.42, px + run * 0.2, py + drop * 0.36, px + run * 0.12, py + drop * 0.55, px - run * 0.02, py + drop * 0.34];
         pen.hatch([px, py + drop * 0.34, px + run * 0.12, py + drop * 0.55, px + run * 0.2, py + drop * 0.36, px + run * 0.42, py + drop * 0.42, px + run, y + h, px + run * 0.1, y + h],
-            -1.02, 2.8, 1.5, 0.8, 1);
+            -1.02, pen.tone.dark ? 5 : 2.8, pen.tone.dark ? 1 : 1.5, pen.tone.dark ? 0.3 : 0.8, 1);
+        // On dark paper the snow and the slope in the light are what is drawn.
+        if (pen.tone.dark)
+            pen.hatch([px, py + 2, px + run * 0.12, py + drop * 0.5, px - run * 0.02, py + drop * 0.34, px - run * 0.2, py + drop * 0.5, px - run * 0.36, py + drop * 0.38],
+                -0.8, 2, 1.3, 0.8, 0.5);
         pen.stroke(snow.slice(2).concat([px - run * 0.2, py + drop * 0.5, px - run * 0.36, py + drop * 0.38]), 1.2, 0.7, 0.2, 0.1);
     }
     for (let i = 0; i < line.length - 2; i += 2)

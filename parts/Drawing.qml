@@ -1,5 +1,6 @@
 import QtQuick
 import "Pencil.js" as Pencil
+import "Tones.js" as Tones
 
 // One drawing, painted into a still picture and only painted again when it is
 // told to (`redraw`). Nothing here runs between two drawings.
@@ -30,7 +31,10 @@ Canvas {
     // Glass: the width of its bright lip, and where along it the glints fall.
     property real lip: 4.6
     property real glint: 0
-    property color paper: Pencil.SHEET
+    // The colours it is drawn in, one of Tones.js.
+    property var tone: Tones.PAPER
+    onToneChanged: redraw()
+    property color paper: tone.sheet
     property var sketch: null
     property var ink: null
 
@@ -77,7 +81,7 @@ Canvas {
         ctx.reset();
         ctx.scale(crisp, crisp);
         ctx.translate(bleed, bleed);
-        const pen = new Pencil.Pencil(ctx, seed);
+        const pen = new Pencil.Pencil(ctx, seed, tone);
         pen.finish = finish;
         const outline = sheet ? sheet(pen) : null;
         if (sketch)
@@ -93,13 +97,11 @@ Canvas {
             if (material === "glass") {
                 pen.part(90).shine(outline, w, h, lip, glint);
                 const body = ctx.createLinearGradient(0, 0, w * 0.6, h);
-                body.addColorStop(0, "rgba(255,255,255,0.7)");
-                body.addColorStop(0.55, "rgba(250,249,247,0.5)");
-                body.addColorStop(1, "rgba(238,236,233,0.64)");
+                [0, 0.55, 1].forEach((at, i) => body.addColorStop(at, tone.pane[i]));
                 pen.fill(outline, body, 1);
             } else {
-                pen.fill(outline, paper, material === "tracing" ? 0.74 : 1);
-                tooth(ctx, "source-atop", material === "tracing" ? 0.04 : 0.07);
+                pen.fill(outline, paper, material === "tracing" ? tone.veil : 1);
+                tooth(ctx, "source-atop", (material === "tracing" ? 0.04 : 0.07) * tone.grain);
             }
         }
     }

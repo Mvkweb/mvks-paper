@@ -1,6 +1,7 @@
 import QtQuick
 import qs.plugin
 import "../parts"
+import "../parts/Tones.js" as Tones
 import "../parts/Pencil.js" as Pencil
 
 // A slip of paper on the control panel: a card, a button, or a slider rubbed
@@ -9,9 +10,12 @@ import "../parts/Pencil.js" as Pencil
 StyledTile {
     id: root
 
+    // True in Paper Dark (faces/dark).
+    property bool dark: false
+    readonly property var tone: Tones.pick(dark, options.colour)
     readonly property real w: boxWidth
     readonly property real h: boxHeight
-    readonly property color sheet: "#faf8f5"
+    readonly property color sheet: root.tone.slip
     // Buttons and marks are smaller marks than cards.
     readonly property bool button: about === "button" || about === "mark" || about === "round"
     readonly property bool round: about === "round"
@@ -40,7 +44,7 @@ StyledTile {
 
     // Rubbed with the side of the lead until hardly any paper shows.
     function patch(pen: var, outline: var, ink: real): void {
-        pen.fill(outline, Pencil.INK, 0.8 * ink);
+        pen.fill(outline, root.tone.ink, 0.8 * ink);
         pen.hatch(outline, -0.98, 2.3, 1.7, 0.75 * ink, 0.6);
         pen.hatch(outline, -0.62, 4.4, 1.3, 0.5 * ink, 0.4);
         pen.stroke(outline, 1.4, 0.85 * ink, 0.35, 0.02);
@@ -52,6 +56,7 @@ StyledTile {
         w: root.w
         h: root.h
         crisp: root.crisp
+        tone: root.tone
         bleed: 6
         seed: root.seed
         finish: root.options.edge ?? "clean"
@@ -63,7 +68,7 @@ StyledTile {
                 return;
             // Where it lies on the page: a soft dark seam at the lower right.
             for (let i = 1; i < 5; i++)
-                pen.fill(outline.map((v, k) => v + (k % 2 ? 0.8 : 0.55) * i), Pencil.INK, 0.075);
+                pen.fill(outline.map((v, k) => v + (k % 2 ? 0.8 : 0.55) * i), root.tone.shade, 0.075);
             pen.ctx.globalCompositeOperation = "destination-out";
             pen.fill(outline, "black", 1);
             pen.ctx.globalCompositeOperation = "source-over";
@@ -85,7 +90,7 @@ StyledTile {
                 return;
             }
             if (root.about === "track") {
-                pen.fill(line, Pencil.INK, 0.05);
+                pen.fill(line, root.tone.ink, 0.05);
                 pen.part(2).stroke(line, 0.9, 0.42, 0.5, 0.02);
                 return;
             }
@@ -104,7 +109,7 @@ StyledTile {
         anchors.fill: parent
         anchors.margins: 3
         radius: root.round ? width / 2 : root.button ? 5 : 8
-        color: root.lit ? "#faf8f5" : Pencil.INK
+        color: root.lit ? root.tone.slip : root.tone.ink
         visible: !root.own
         opacity: root.hovered ? root.lit ? 0.12 : 0.055 : 0
 
@@ -136,6 +141,7 @@ StyledTile {
                     w: root.w
                     h: root.h
                     crisp: root.crisp
+                    tone: root.tone
                     bleed: 2
                     seed: root.seed + 3
                     ink: pen => root.patch(pen, root.cut(pen.part(1), 5.5), 1)
@@ -153,6 +159,7 @@ StyledTile {
                 visible: share > 0.02 && share < 0.97
                 opacity: root.dim ? 0.4 : 1
                 crisp: root.crisp
+                tone: root.tone
                 bleed: 3
                 seed: root.seed + 5
                 ink: pen => root.upright ? pen.edge(1, h / 2, w - 1, h / 2, 2, 0.9, 1, 3) : pen.edge(w / 2, 1, w / 2, h - 1, 2, 0.9, 1, 3)

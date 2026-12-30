@@ -23,6 +23,7 @@ layout(std140, binding = 0) uniform buf {
     vec4 sun;          // xyz: towards the sun, on the Earth; w: 1 shown
     vec4 home;         // xyz: the marked place, on the Earth; w: 1 shown
     vec4 ink;
+    float chalk;       // 1: light on dark paper, so day is drawn and night left bare
 };
 
 layout(binding = 1) uniform sampler2D land;
@@ -123,13 +124,15 @@ void main() {
     float mark = 0.0;
     mark = over(mark, rings * 0.17 * (1.0 - landIn * 0.6));
     mark = over(mark, flicks(px, 0.0, 3.1, 0.85, 5.0) * smoothstep(0.0, 0.16, shore) * 0.7);
-    mark = over(mark, flicks(px, -1.0, 3.6, 1.25, 11.0) * landIn * 0.62);
-    mark = over(mark, landIn * 0.09);
-    mark = over(mark, flicks(px, -1.0, 2.9, 1.15, 23.0) * form * 0.5);
-    mark = over(mark, flicks(px, -0.55, 3.3, 1.2, 37.0) * night * 0.72);
-    mark = over(mark, flicks(px, -1.35, 4.2, 1.1, 41.0) * night * 0.6);
-    mark = over(mark, night * 0.13);
-    mark = over(mark, coast * 0.92 * smoothstep(1.0, 0.93, r2));
+    float dusk = chalk * max(night, form * 0.7 * (1.0 - sun.w));
+    float lit = 1.0 - dusk * 0.8;
+    mark = over(mark, flicks(px, -1.0, 3.6, 1.25, 11.0) * landIn * mix(0.62, 0.85, chalk) * lit);
+    mark = over(mark, landIn * mix(0.09, 0.22, chalk) * lit);
+    mark = over(mark, flicks(px, -1.0, 2.9, 1.15, 23.0) * form * 0.5 * (1.0 - chalk));
+    mark = over(mark, flicks(px, -0.55, 3.3, 1.2, 37.0) * night * 0.72 * (1.0 - chalk));
+    mark = over(mark, flicks(px, -1.35, 4.2, 1.1, 41.0) * night * 0.6 * (1.0 - chalk));
+    mark = over(mark, night * 0.13 * (1.0 - chalk));
+    mark = over(mark, coast * mix(0.92, 0.8 * (1.0 - dusk * 0.4), chalk) * smoothstep(1.0, 0.93, r2));
 
     float bite = texture(grain, px * crisp / 256.0).a;
     mark *= 1.0 - bite * 0.75;

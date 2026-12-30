@@ -1,6 +1,7 @@
 import QtQuick
 import qs.plugin
 import "../parts"
+import "../parts/Tones.js" as Tones
 import "../parts/Pencil.js" as Pencil
 
 // The dock: a strip of paper up out of the bottom edge, torn along its top and
@@ -8,6 +9,9 @@ import "../parts/Pencil.js" as Pencil
 StyledBar {
     id: root
 
+    // True in Paper Dark (faces/dark).
+    property bool dark: false
+    readonly property var tone: Tones.pick(dark, options.colour)
     Item {
         // The shell widens it for a moment when an app joins.
         transform: Scale { xScale: root.width / Math.max(1, root.boxWidth) }
@@ -18,6 +22,7 @@ StyledBar {
             w: root.boxWidth
             h: root.boxHeight
             crisp: root.crisp
+            tone: root.tone
             bleed: 26
             seed: 29
             lip: 2
@@ -63,7 +68,8 @@ StyledBar {
                 const c = pen.ctx, n = outline.length / 2;
                 c.globalCompositeOperation = "destination-over";
                 for (let i = 1; i < 6; i++)
-                    pen.fill(outline.map((v, k) => v - (k % 2 ? 1.1 : 0) * i), Pencil.INK, 0.05);
+                    pen.fill(outline.map((v, k) => v - (k % 2 ? 1.1 : 0) * i), root.tone.shade, 0.05);
+                pen.color = root.tone.shade;
                 let heavy = 1, run = 0;
                 for (let i = 2; i < n - 3; i += 0.45) {
                     if (--run < 0) {
@@ -74,6 +80,7 @@ StyledBar {
                     const x = outline[k] + (outline[k + 2] - outline[k]) * t + pen.around(0.8), y = outline[k + 1] + 3;
                     pen.stroke([x, y, x + far * 0.9, y - 3 - far], 0.8 + pen.rnd() * 0.3, 0.3 * heavy, 0.1, 0.4);
                 }
+                pen.color = root.tone.ink;
                 c.globalCompositeOperation = "destination-out";
                 pen.fill(outline, "black", 1);
                 c.globalCompositeOperation = "source-over";

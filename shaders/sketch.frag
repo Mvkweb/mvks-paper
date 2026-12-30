@@ -16,6 +16,7 @@ layout(std140, binding = 0) uniform buf {
     vec2 resolution;
     vec4 ink;
     vec4 paper;
+    float chalk;    // 1: light on dark paper, so the light is what gets hatched
 };
 
 layout(binding = 1) uniform sampler2D source;
@@ -273,7 +274,7 @@ void main() {
     float tone = clamp(normTone + localLift + strandLift, 0.0, 1.0);
 
     // Toe curve keeps midtones open and reserves near-solid ink for true blacks.
-    float darkness = pow(1.0 - tone, 1.22);
+    float darkness = pow(mix(1.0 - tone, tone, chalk), mix(1.22, 1.0, chalk));
 
     // Softly rounded inward distance from the item boundary.
     float edgePx = softEdgeDist(px, res, margin * 1.35);
@@ -282,7 +283,7 @@ void main() {
 
     // Crisp hand-drawn contours: fine-weighted Sobel + DoG with varied weight and breaks.
     float grad = max(mix(lumGrad2, lumGrad1, 0.65), chromaGrad * 0.56) * invRange;
-    float dog = max(0.0, g2 - g1) * invRange;
+    float dog = max(0.0, mix(g2 - g1, g1 - g2, chalk)) * invRange;
     float edgeSig = max(grad * 1.08, dog * 2.80);
 
     float wVar = vnoise(px * 0.068 + vec2(11.3, 4.7));
@@ -294,7 +295,7 @@ void main() {
     // Dry pencil breaks on lighter contours while strong silhouettes stay dark and continuous.
     float breakKeep = smoothstep(0.22, 0.52, bVar + edgeSig * 0.58);
     float contourEdge = smoothstep(margin * 0.38, margin * 1.10, edgePx + edgeWob);
-    contour *= breakKeep * contourEdge * (0.80 + 0.20 * tooth) * 0.94;
+    contour *= breakKeep * contourEdge * (0.80 + 0.20 * tooth) * mix(0.94, 0.62, chalk);
 
     // Four levels of hand hatching; highlights stay bare paper, midtones stay airy,
     // and dark regions keep visible white paper breathing between strokes.

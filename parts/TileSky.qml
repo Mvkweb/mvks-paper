@@ -1,6 +1,7 @@
 import QtQuick
 import qs.plugin
 import "Sky.js" as Sky
+import "Tones.js" as Tones
 
 // Beside the clock on the control panel: the sky as it is outside, over a
 // ridge. Before the forecast is there, a clear one by the time of day.
@@ -20,6 +21,7 @@ Drawing {
     w: (tile?.w ?? 0) * 0.46
     h: (tile?.h ?? 0) - 87
     crisp: tile?.crisp ?? 1
+    tone: tile?.tone ?? Tones.PAPER
     bleed: 8
     seed: 11
     onNowChanged: redraw()

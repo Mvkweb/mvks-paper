@@ -9,6 +9,7 @@ Drawing {
     w: face.w
     h: face.h
     crisp: face.crisp
+    tone: face.tone
     bleed: 0
     transform: Scale { xScale: marks.face.stretchX; yScale: marks.face.stretchY }
 }

@@ -52,6 +52,7 @@ Sheet {
                 w: root.w
                 h: root.h
                 crisp: root.crisp
+                tone: root.tone
                 bleed: 26
                 transform: Scale { xScale: root.stretchX; yScale: root.stretchY }
             }
@@ -75,8 +76,8 @@ Sheet {
                     pen.part(2).stroke(outline.concat(outline.slice(0, 2)), 2.2, 0.92, 0.4, 0.02);
                     pen.stroke(oval(0.93, -s * 0.013, 0.1, 2.95), 1.1, 0.6, 0.6, 0.2);
                     pen.stroke(oval(0.42, -s * 0.012, 0.2, 2.7), 1.2, 0.6, 0.4, 0.2);
-                    pen.hatch([x + a * 0.1, y - s * 0.02, x + a * 0.92, y - s * 0.012, x + a * 0.8, y + s * 0.024, x, y + s * 0.036], -1.02, 3, 1.1, 0.6, 1.5);
-                    pen.hatch([x + s * 0.003, y - s * 0.13, x + s * 0.022, y - s * 0.13, x + s * 0.03, y - s * 0.06, x + s * 0.06, y - s * 0.03, x + s * 0.01, y - s * 0.03], -1.02, 2.4, 1.1, 0.7, 0.5);
+                    pen.dim([x + a * 0.1, y - s * 0.02, x + a * 0.92, y - s * 0.012, x + a * 0.8, y + s * 0.024, x, y + s * 0.036], -1.02, 3, 1.1, 0.6, 1.5);
+                    pen.dim([x + s * 0.003, y - s * 0.13, x + s * 0.022, y - s * 0.13, x + s * 0.03, y - s * 0.06, x + s * 0.06, y - s * 0.03, x + s * 0.01, y - s * 0.03], -1.02, 2.4, 1.1, 0.7, 0.5);
                 }
             }
             Piece {

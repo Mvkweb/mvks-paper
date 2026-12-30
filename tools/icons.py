@@ -559,12 +559,14 @@ ICONS = {
 }
 
 if __name__ == "__main__":
-    OUT.mkdir(exist_ok=True)
-    for name, draw in ICONS.items():
-        hand = Hand(name)
-        draw(hand)
-        box = "0 0 40 26" if name == "workspace" else "0 0 24 24"
-        (OUT / f"{name}.svg").write_text(
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{box}">'
-            + "".join(f'<path fill="#1f1d1c" fill-opacity="{a}" fill-rule="nonzero" d="{"".join(d)}"/>' for a, d in hand.layers if d)
-            + "</svg>\n")
+    # Once for each style in arctic-plugin.json, in its ink.
+    for out, ink in ((OUT, "#1f1d1c"), (OUT.with_name("icons-dark"), "#ece7de")):
+        out.mkdir(exist_ok=True)
+        for name, draw in ICONS.items():
+            hand = Hand(name)
+            draw(hand)
+            box = "0 0 40 26" if name == "workspace" else "0 0 24 24"
+            (out / f"{name}.svg").write_text(
+                f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{box}">'
+                + "".join(f'<path fill="{ink}" fill-opacity="{a}" fill-rule="nonzero" d="{"".join(d)}"/>' for a, d in hand.layers if d)
+                + "</svg>\n")

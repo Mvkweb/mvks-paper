@@ -63,6 +63,7 @@ Sheet {
         x: area.x - bleed
         y: area.y - bleed
         crisp: root.crisp
+        tone: root.tone
         seed: 11 + root.frame % 3
         transform: Scale { xScale: root.stretchX; yScale: root.stretchY }
         sketch: pen => {

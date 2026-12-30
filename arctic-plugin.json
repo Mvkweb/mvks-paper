@@ -2,18 +2,18 @@
   "schema": 1,
   "id": "mvkweb.mvks-paper",
   "name": "Mvk's Paper",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "api": "1.2",
-  "description": "Your desktop widgets, drawn in pencil on paper, tracing paper or glass.",
+  "description": "Your desktop widgets, drawn in pencil on paper or in chalk on dark paper.",
   "license": "MIT",
   "author": "Mvk",
   "homepage": "https://github.com/Mvkweb/mvks-paper",
-  "tags": ["widgets", "paper", "sketch", "pencil"],
+  "tags": ["widgets", "paper", "sketch", "pencil", "dark"],
   "capabilities": ["shaders", "media", "stats", "network"],
   "showcase": {
     "accent": "#8f8b86",
     "cover": "assets/cover.webp",
-    "features": ["14 desktop widgets, in every size", "The bar, notch, dock, launcher, sidebar and control panel in paper", "Solid paper, tracing paper or glass", "Album covers redrawn in pencil", "Holds still: nothing repaints at rest"]
+    "features": ["14 desktop widgets, in every size", "The bar, notch, dock, launcher, sidebar and control panel in paper", "Paper Dark: chalk on charcoal, or real black for OLED", "Solid paper, tracing paper or glass", "Album covers redrawn in pencil", "Holds still: nothing repaints at rest"]
   },
   "entry": {},
   "widgetStyles": [
@@ -63,6 +63,111 @@
         "battery": ["meter"]
       },
       "options": [
+        {
+          "id": "colour",
+          "title": "Colour",
+          "choices": [
+            { "id": "white", "title": "White" },
+            { "id": "cream", "title": "Cream" },
+            { "id": "kraft", "title": "Kraft" },
+            { "id": "grey", "title": "Grey" }
+          ]
+        },
+        {
+          "id": "sheet",
+          "title": "Sheet",
+          "choices": [
+            { "id": "solid", "title": "Solid" },
+            { "id": "tracing", "title": "Tracing" },
+            { "id": "glass", "title": "Glass" }
+          ]
+        },
+        {
+          "id": "edge",
+          "title": "Edges",
+          "choices": [
+            { "id": "clean", "title": "Clean" },
+            { "id": "uneven", "title": "Uneven" },
+            { "id": "framed", "title": "Framed" }
+          ]
+        },
+        {
+          "id": "numbers",
+          "title": "Numbers",
+          "kinds": ["dial"],
+          "choices": [
+            { "id": "quarters", "title": "Quarters" },
+            { "id": "hours", "title": "Hours" },
+            { "id": "ticks", "title": "Ticks" }
+          ]
+        },
+        {
+          "id": "words",
+          "title": "Words",
+          "kinds": ["lyrics"],
+          "choices": [
+            { "id": "written", "title": "Written" },
+            { "id": "standing", "title": "3D" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paperDark",
+      "title": "Paper Dark",
+      "faces": {
+        "dial": "faces/dark/Clock.qml",
+        "date": "faces/dark/Today.qml",
+        "globe": "faces/dark/Globe.qml",
+        "calendar": "faces/dark/Calendar.qml",
+        "weather": "faces/dark/Weather.qml",
+        "cover": "faces/dark/Cover.qml",
+        "lyrics": "faces/dark/Lyrics.qml",
+        "cpu": "faces/dark/Meter.qml",
+        "gpu": "faces/dark/Meter.qml",
+        "ram": "faces/dark/Meter.qml",
+        "disk": "faces/dark/Storage.qml",
+        "battery": "faces/dark/Battery.qml",
+        "note": "faces/dark/Notes.qml",
+        "todo": "faces/dark/Tasks.qml",
+        "bar": "faces/dark/Bar.qml",
+        "notch": "faces/dark/Notch.qml",
+        "panel": "faces/dark/Panel.qml",
+        "sidebar": "faces/dark/Sidebar.qml",
+        "control": "faces/dark/Control.qml",
+        "tile": "faces/dark/Tile.qml",
+        "dock": "faces/dark/Dock.qml",
+        "launcher": "faces/dark/Launcher.qml"
+      },
+      "bar": {
+        "ink": "#ece7de",
+        "font": "assets/Mansalva-Regular.ttf",
+        "fontScale": 1.2,
+        "greyApps": true,
+        "icons": "icons-dark"
+      },
+      "uses": {
+        "date": ["bar"],
+        "globe": ["sunlit", "home"],
+        "lyrics": ["textOnly"],
+        "cover": ["caption", "controls"],
+        "cpu": ["meter"],
+        "gpu": ["vram", "meter"],
+        "ram": ["meter"],
+        "disk": ["meter"],
+        "battery": ["meter"]
+      },
+      "options": [
+        {
+          "id": "colour",
+          "title": "Colour",
+          "choices": [
+            { "id": "charcoal", "title": "Charcoal" },
+            { "id": "oled", "title": "OLED" },
+            { "id": "midnight", "title": "Midnight" },
+            { "id": "forest", "title": "Forest" }
+          ]
+        },
         {
           "id": "sheet",
           "title": "Sheet",

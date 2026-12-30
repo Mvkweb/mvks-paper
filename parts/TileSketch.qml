@@ -1,5 +1,6 @@
 import QtQuick
 import "Pencil.js" as Pencil
+import "Tones.js" as Tones
 
 // The network's globe, Bluetooth's waves and the VPN's tunnel, cut off by the
 // corner of their tile. Fainter while they are off.
@@ -22,6 +23,7 @@ Item {
         w: root.w
         h: root.h
         crisp: root.tile?.crisp ?? 1
+        tone: root.tile?.tone ?? Tones.PAPER
         bleed: 0
         seed: 23
         opacity: root.on ? 1 : 0.4
@@ -52,7 +54,9 @@ Item {
 
         function globe(pen: var, cx: real, cy: real, r: real): void {
             const lean = 0.32, ring = turned(cx, cy, r, r, 0, 0, 6.2832);
-            pen.hatch(turned(cx, cy, r, r, lean, -1.2, 1.35).concat(turned(cx, cy, r * 0.42, r, lean, 1.35, -1.2)), -0.98, 3.6, 1, 0.34, 1);
+            // The side away from the light; in chalk, the side towards it.
+            const from = tone.dark ? lean + 3.1416 : lean;
+            pen.hatch(turned(cx, cy, r, r, from, -1.2, 1.35).concat(turned(cx, cy, r * 0.42, r, from, 1.35, -1.2)), -0.98, 3.6, 1, 0.34, 1);
             for (const x of [0.34, 0.74])
                 for (const side of [1, -1])
                     pen.stroke(turned(cx, cy, r * x * side, r, lean, -1.5708, 1.5708), 0.9, 0.42, 0.4, 0.05);
@@ -69,7 +73,7 @@ Item {
                 const k = 0.16 + i * 0.24, ring = turned(cx + i * 2, cy, r * k * 1.15, r * k, -0.3, 0.4 * i, 0.4 * i + 6.2832);
                 pen.stroke(ring.map(v => v + pen.around(0.6)), 1.5 - i * 0.14, 0.7 - i * 0.09, 1.2, 0.05);
             }
-            pen.fill(Pencil.circle(cx, cy, 2.4, 0, 6.2832, 8), Pencil.INK, 0.75);
+            pen.fill(Pencil.circle(cx, cy, 2.4, 0, 6.2832, 8), tone.ink, 0.75);
         }
 
         function tunnel(pen: var, cx: real, cy: real, r: real): void {

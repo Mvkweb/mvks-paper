@@ -1,4 +1,5 @@
 import QtQuick
+import "Tones.js" as Tones
 
 // Any picture, copied out in pencil once and kept. Its edges fray into the
 // paper, so it needs no frame.
@@ -7,7 +8,8 @@ Item {
 
     required property url picture
     property real crisp: 1
-    property color paper: "#f8f6f3"
+    property var tone: Tones.PAPER
+    property color paper: tone.sheet
     readonly property bool ready: image.status === Image.Ready
     readonly property size pixels: Qt.size(Math.ceil(width * crisp), Math.ceil(height * crisp))
 
@@ -37,8 +39,9 @@ Item {
     ShaderEffect {
         property var source: cropped
         property vector2d resolution: Qt.vector2d(copy.pixels.width, copy.pixels.height)
-        property color ink: "#1f1d1c"
+        property color ink: copy.tone.ink
         property color paper: copy.paper
+        property real chalk: copy.tone.dark ? 1 : 0
 
         anchors.fill: parent
         layer.enabled: true

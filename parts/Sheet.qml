@@ -1,5 +1,6 @@
 import QtQuick
 import qs.plugin
+import "Tones.js" as Tones
 
 // What every widget here shares: its size, its sheet, and the two things it
 // does when touched. It scribbles itself in once when it appears, and lifts a
@@ -7,6 +8,9 @@ import qs.plugin
 StyledWidget {
     id: face
 
+    // True in Paper Dark (faces/dark).
+    property bool dark: false
+    readonly property var tone: Tones.pick(dark, options.colour)
     readonly property string material: options.sheet ?? "solid"
     readonly property string finish: options.edge ?? "clean"
     readonly property bool glass: material === "glass"

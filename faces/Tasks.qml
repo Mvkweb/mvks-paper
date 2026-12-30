@@ -79,6 +79,7 @@ Sheet {
                 h: row.height
                 bleed: 0
                 crisp: root.crisp
+                tone: root.tone
                 seed: 200 + row.index
                 ink: pen => {
                     const y = h / 2 + 1, s = 7.5;
@@ -110,9 +111,9 @@ Sheet {
                 activeFocusOnPress: !readOnly
                 text: row.task.text
                 opacity: row.done ? 0.5 : 0.95
-                color: "#1f1d1c"
-                selectionColor: "#c9c4bd"
-                selectedTextColor: "#1f1d1c"
+                color: root.tone.ink
+                selectionColor: root.tone.marked
+                selectedTextColor: root.tone.ink
                 font { family: hand.name; pixelSize: root.full ? 18 : 17 }
                 onEditingFinished: {
                     if (text !== row.task.text)
@@ -146,7 +147,7 @@ Sheet {
         verticalAlignment: Text.AlignVCenter
         visible: !tasks.items.length && !root.full
         text: "Nothing to do."
-        color: "#1f1d1c"
+        color: root.tone.ink
         opacity: 0.5
         font { family: hand.name; pixelSize: 17 }
     }
@@ -162,9 +163,9 @@ Sheet {
         clip: true
         readOnly: !root.live
         activeFocusOnPress: root.live
-        color: "#1f1d1c"
-        selectionColor: "#c9c4bd"
-        selectedTextColor: "#1f1d1c"
+        color: root.tone.ink
+        selectionColor: root.tone.marked
+        selectedTextColor: root.tone.ink
         font { family: hand.name; pixelSize: 18 }
         onAccepted: {
             root.add(text);
@@ -176,7 +177,7 @@ Sheet {
             anchors.verticalCenter: parent.verticalCenter
             visible: !fresh.text && !fresh.activeFocus
             text: "Add something…"
-            color: "#1f1d1c"
+            color: root.tone.ink
             opacity: 0.38
             font: fresh.font
         }
