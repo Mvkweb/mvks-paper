@@ -17,16 +17,22 @@ Sheet {
     readonly property date now: new Date(clock.date.getFullYear(), clock.date.getMonth(), clock.date.getDate())
     readonly property string figures: now.toDateString() + settings.bar
     onFiguresChanged: Qt.callLater(face.redraw)
-    readonly property bool strip: w >= 300 && h < 140
-    readonly property bool week: w >= 300 && !strip
+    readonly property bool isTile: w <= 100 && h <= 100
+    readonly property bool isChip: h < 60
+    readonly property bool isMini: !isChip && !isTile && h < 100
+    readonly property bool small: isTile || isChip || isMini
+    readonly property bool strip: !small && w >= 300 && h < 140
+    readonly property bool week: !small && w >= 300 && !strip
     readonly property int days: new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate()
 
     Ground {
         face: root
         seed: 31
-        ear: root.strip ? 0 : 15
+        reach: root.small ? 14 : 26
+        ear: root.strip || root.small ? 0 : 15
+        corner: root.small ? 14 : 22
         marks: pen => {
-            if (root.glass || root.week)
+            if (root.glass || root.week || root.small)
                 return;
             // The rest of the block, showing below.
             pen.edge(6, root.h + 3.4, root.w + 3, root.h + 4.2, 1.2, 0.8, 2, 2);
@@ -52,6 +58,28 @@ Sheet {
         ink: pen => {
             const w = root.w, h = root.h, day = root.now.getDate(), bar = root.settings.bar !== false;
             pen.part(5);
+            if (root.isChip) {
+                pen.text(Qt.formatDate(root.now, "ddd"), 16, h / 2 + 6, 15, 0.78);
+                pen.text(Qt.formatDate(root.now, "MMM d"), w - 16, h / 2 + 6, 17, 0.95, "right");
+                return;
+            }
+            if (root.isTile) {
+                pen.text(Qt.formatDate(root.now, "ddd"), w / 2, 21, 12, 0.8, "center");
+                const dstr = String(day), sz = 29, est = dstr.length * sz * 0.62;
+                pen.number(dstr, Math.max(10, (w - est) / 2), bar ? 25 : 30, sz, sz * 0.115);
+                if (bar)
+                    pen.bar(12, h - 14, w - 24, 5, day / root.days);
+                return;
+            }
+            if (root.isMini) {
+                const sz = 36, got = pen.number(String(day), 14, bar ? 12 : (h - sz) / 2, sz, sz * 0.115);
+                const x = 14 + got + 14;
+                pen.text(pen.fit(Qt.formatDate(root.now, "dddd"), 16, w - x - 12), x, bar ? 30 : h / 2 - 2, 16, 0.95);
+                pen.text(pen.fit(Qt.formatDate(root.now, "MMM yyyy"), 13, w - x - 12), x, bar ? 48 : h / 2 + 16, 13, 0.75);
+                if (bar)
+                    month(pen, 14, h - 19, w - 28, 7);
+                return;
+            }
             if (root.week) {
                 const monday = new Date(root.now.getFullYear(), root.now.getMonth(), day - (root.now.getDay() + 6) % 7);
                 const thursday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 3);

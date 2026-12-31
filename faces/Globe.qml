@@ -10,13 +10,29 @@ Sheet {
     id: root
 
     readonly property bool stand: variant === "clear"
-    readonly property bool wide: !stand && w > h * 1.35
+    readonly property bool isTile: !stand && w <= 100 && h <= 100
+    readonly property bool isChip: !stand && h < 60
+    readonly property bool isMini: !stand && !isChip && !isTile && h < 100 && w < 240
+    readonly property bool isSlim: !stand && !isChip && !isTile && h < 100 && w >= 240
+    readonly property bool small: isTile || isChip || isMini || isSlim
+    readonly property bool wide: !stand && !small && w > h * 1.35
     tip: stand ? 0 : 0.6
 
     readonly property real size: Math.min(w, h)
-    readonly property real r: stand ? size * 0.365 : wide ? Math.min(h * 0.72, w * 0.34) : Math.min(w * 0.405, h * 0.375)
+    readonly property real r: stand ? size * 0.365
+        : isTile ? size * 0.37
+        : isChip ? Math.min(h * 0.34, 16)
+        : isMini ? Math.min(h * 0.52, 40)
+        : isSlim ? Math.min(h * 0.72, 56)
+        : wide ? Math.min(h * 0.72, w * 0.34)
+        : Math.min(w * 0.38, h * 0.355)
     readonly property point middle: stand ? Qt.point(w * 0.49, h / 2 - size * 0.075)
-        : wide ? Qt.point(w * 0.72, h * 0.6) : Qt.point(w / 2, h * 0.45)
+        : isTile ? Qt.point(w / 2, h / 2)
+        : isChip ? Qt.point(26, h / 2)
+        : isMini ? Qt.point(w - 28, h * 0.56)
+        : isSlim ? Qt.point(w - 52, h * 0.56)
+        : wide ? Qt.point(w * 0.72, h * 0.6)
+        : Qt.point(w / 2, h * 0.43)
 
     Forecast { id: sky }
     SystemClock {
@@ -41,6 +57,9 @@ Sheet {
         sourceComponent: Ground {
             face: root
             seed: 151
+            reach: root.small ? 14 : 26
+            ear: root.small ? 0 : 15
+            corner: root.small ? 14 : 22
         }
     }
 
@@ -139,17 +158,42 @@ Sheet {
         seed: 156
         ink: pen => {
             const w = root.w, h = root.h, city = sky.city || "Earth";
-            if (root.stand)
+            if (root.stand || root.isTile)
                 return;
+            if (root.isChip) {
+                pen.text(root.now, w - 14, h / 2 + 6, 15, 0.92, "right");
+                pen.text(pen.fit(city, 14, w - 102), 50, h / 2 + 6, 14, 0.8);
+                return;
+            }
+            const at = root.minutes(root.now), night = at < root.rise || at >= root.down;
+            const phase = !root.known ? root.now : night ? "Night" : "Day";
+            if (root.isMini) {
+                const room = Math.max(40, w - 76);
+                pen.text(pen.fit(city, 13, room), 14, 24, 13, 0.75);
+                pen.text(phase, 14, 52, 23, 0.95);
+                if (root.known)
+                    pen.text(root.now, 14, h - 11, 13, 0.78);
+                return;
+            }
+            if (root.isSlim) {
+                const room = Math.max(80, root.middle.x - root.r - 24);
+                pen.text(pen.fit(city, 13, room), 16, 22, 13, 0.75);
+                pen.text(phase, 16, 48, 22, 0.95);
+                if (root.known) {
+                    pen.text(sky.sunrise + " - " + sky.sunset, 16 + Math.min(72, room * 0.42), 46, 13, 0.78);
+                    pen.bar(16, h - 16, Math.min(132, room), 6, root.gone);
+                }
+                return;
+            }
             if (!root.wide) {
-                pen.text(root.now, w - 18, h - 17, 17, 0.92, "right");
-                pen.text(pen.fit(city, 17, w - 100), 18, h - 17, 17, 0.72);
+                const fsize = w < 220 ? 14 : 17;
+                pen.text(root.now, w - 14, h - 15, fsize, 0.92, "right");
+                pen.text(pen.fit(city, fsize, w - (w < 220 ? 74 : 100)), 14, h - 15, fsize, 0.75);
                 return;
             }
             const room = root.middle.x - root.r - 30;
             pen.text(pen.fit(city, 17, room), 18, 33, 17, 0.75);
-            const at = root.minutes(root.now), night = at < root.rise || at >= root.down;
-            pen.text(!root.known ? root.now : night ? "Night" : "Day", 18, h - 66, 34, 0.96);
+            pen.text(phase, 18, h - 66, 34, 0.96);
             if (!root.known)
                 return;
             pen.bar(19, h - 51, Math.min(112, room), 8, root.gone);

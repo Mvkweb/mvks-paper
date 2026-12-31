@@ -10,8 +10,13 @@ Sheet {
 
     tip: 0.6
     Forecast { id: sky }
-    readonly property bool wide: w >= 340 && h < 200
-    readonly property bool compact: w < 300 && h < 240
+    readonly property bool isTile: w <= 100 && h <= 100
+    readonly property bool isChip: h < 60
+    readonly property bool isMini: !isChip && !isTile && h < 100 && w < 240
+    readonly property bool isSlim: !isChip && !isTile && h < 100 && w >= 240
+    readonly property bool small: isTile || isChip || isMini || isSlim
+    readonly property bool wide: !small && w >= 340 && h < 200
+    readonly property bool compact: !small && w < 300 && h < 240
     readonly property var now: sky.condition
     readonly property string note: sky.ready ? "" : sky.loading ? "Getting the forecast…" : "Forecast unavailable"
     readonly property int count: Math.min(12, Math.floor((w - 32) / 52))
@@ -48,11 +53,14 @@ Sheet {
     Ground {
         face: root
         seed: 97
-        ear: root.compact ? 0 : 15
+        reach: root.small ? 14 : 26
+        ear: root.compact || root.small ? 0 : 15
+        corner: root.small ? 14 : 22
     }
 
     Drawing {
         id: scene
+        visible: !root.small
         // Where the picture sits on the sheet.
         readonly property rect area: root.wide ? Qt.rect(16, 16, Math.round(root.w * 0.36), root.h - 34)
             : root.compact ? Qt.rect(root.w * 0.47, 48, root.w * 0.46, root.h * 0.36)
@@ -67,7 +75,7 @@ Sheet {
         seed: 11 + root.frame % 3
         transform: Scale { xScale: root.stretchX; yScale: root.stretchY }
         sketch: pen => {
-            if (!root.note)
+            if (!root.note && !root.small)
                 Sky.scene(pen, root.now, 0, 0, w, h, !root.compact);
         }
     }
@@ -84,9 +92,28 @@ Sheet {
         }
 
         sketch: pen => {
-            if (root.note || root.wide || root.compact || !root.hours.length)
+            if (root.note)
                 return;
-            const w = root.w, h = root.h, col = (w - 32) / root.hours.length;
+            const w = root.w, h = root.h;
+            if (root.isTile) {
+                Sky.glyph(pen.part(200), root.now, w / 2, 27);
+                return;
+            }
+            if (root.isChip) {
+                Sky.glyph(pen.part(200), root.now, 24, h / 2);
+                return;
+            }
+            if (root.isMini) {
+                Sky.glyph(pen.part(200), root.now, 24, 24);
+                return;
+            }
+            if (root.isSlim) {
+                Sky.glyph(pen.part(200), root.now, 28, h / 2);
+                return;
+            }
+            if (root.wide || root.compact || !root.hours.length)
+                return;
+            const col = (w - 32) / root.hours.length;
             pen.edge(18, h - 80, w - 18, h - 80, 1.3, 0.6, 3, 2);
             root.hours.forEach((v, i) => Sky.glyph(pen.part(200 + i), sky.describe(v.code, v.isDay), 16 + col * (i + 0.5), h - 42));
         }
@@ -94,10 +121,37 @@ Sheet {
             const w = root.w, h = root.h, city = sky.city || "Weather";
             const range = "high " + root.degrees(sky.high) + "   low " + root.degrees(sky.low);
             if (root.note) {
-                pen.text(root.note, w / 2, h / 2 + 5, 15, 0.85, "center");
+                pen.text(root.isTile ? "-" : root.note, w / 2, h / 2 + 5, root.small ? 13 : 15, 0.85, "center");
                 return;
             }
             pen.part(3);
+            if (root.isTile) {
+                const tStr = String(Math.round(sky.temp)), sz = 23;
+                const est = tStr.length * sz * 0.64 + 8;
+                temperature(pen, Math.max(10, (w - est) / 2), h - 34, sz);
+                return;
+            }
+            if (root.isChip) {
+                const tStr = root.degrees(sky.temp);
+                pen.text(tStr, w - 14, h / 2 + 6, 18, 0.95, "right");
+                pen.text(pen.fit(root.now.text, 14, w - 92), 44, h / 2 + 5, 14, 0.85);
+                return;
+            }
+            if (root.isMini) {
+                pen.text(pen.fit(root.now.text, 13, w - 56), 44, 28, 13, 0.85);
+                temperature(pen, 15, h - 37, 26);
+                pen.text(root.degrees(sky.high) + " / " + root.degrees(sky.low), w - 14, h - 14, 13, 0.75, "right");
+                return;
+            }
+            if (root.isSlim) {
+                const got = temperature(pen, 50, h / 2 - 15, 30);
+                const x = 50 + got + 22, hiLo = root.degrees(sky.high) + " / " + root.degrees(sky.low);
+                pen.text(hiLo, w - 16, h / 2 + 5, 14, 0.82, "right");
+                const room = Math.max(40, w - x - 76);
+                pen.text(pen.fit(root.now.text, 15, room), x, h / 2 - 2, 15, 0.92);
+                pen.text(pen.fit(city, 13, room), x, h / 2 + 16, 13, 0.72);
+                return;
+            }
             if (root.wide) {
                 const x = Math.round(w * 0.36) + 40, room = w - x - 16;
                 pen.text(pen.fit(city, 17, room), x, 33, 17, 0.95);

@@ -34,7 +34,7 @@ Sheet {
 
     readonly property bool small: h < 100
     readonly property bool wide: !small && w >= 360
-    readonly property string figures: [ready, percent, degrees, watts, memory && !small ? memoryText : "", name, settings.meter ?? ""].join("|")
+    readonly property string figures: [ready, percent, degrees, watts, memory && (!small || w >= 240) ? memoryText : "", name, settings.meter ?? ""].join("|")
 
     // A plain list of whole percents: an unchanged graph is not drawn again.
     readonly property string trace: small ? "" : history.map(v => Math.round(v * 100)).join(" ")
@@ -113,6 +113,13 @@ Sheet {
             if (root.small) {
                 const chip = h < 60, tile = w <= 100;
                 pen.text(pen.fit(root.shortName, 13, w - 24), tile ? 12 : 15, chip ? 23 : 25, 13, 0.85);
+                if (!chip && w >= 240) {
+                    const extra = root.gpu
+                        ? [heat, root.memory ? root.memoryText : ""].filter(s => s).join("  ·  ")
+                        : root.ram && root.ready ? root.memoryText : heat;
+                    if (extra)
+                        pen.text(pen.fit(extra, 12, w - 135), 54, 25, 12, 0.65);
+                }
                 const size = tile ? 28 : chip ? 17 : 25;
                 const nx = tile ? 13 : w - 34 - value.length * size * 0.72;
                 const nw = pen.number(value, nx, tile ? 36 : chip ? 9 : 13, size, size * 0.115);

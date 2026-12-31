@@ -8,10 +8,13 @@ Sheet {
     id: root
 
     tip: -0.5
-    readonly property bool board: h >= 240
+    readonly property bool isChip: h < 60
+    readonly property bool isMini: !isChip && h < 100
+    readonly property bool small: isChip || isMini
+    readonly property bool board: !small && h >= 240
     readonly property int rule: 26
     // Where the rules start and the writing sits on them.
-    readonly property int ruled: 58
+    readonly property int ruled: isMini ? 36 : 58
 
     NoteStore {
         id: store
@@ -72,7 +75,16 @@ Sheet {
     Ground {
         face: root
         seed: 131
+        reach: root.small ? 14 : 26
+        ear: root.small ? 0 : 15
+        corner: root.small ? 14 : 22
         marks: pen => {
+            if (root.isChip)
+                return;
+            if (root.isMini) {
+                pen.edge(12, 34, root.w - 12, 34, 0.9, 0.45, 2, 1);
+                return;
+            }
             for (let y = root.ruled; y < root.h - (root.board ? 34 : 14); y += root.board ? root.rule : 22)
                 pen.edge(14, y, root.w - 12, y, 0.9, y === root.ruled ? 0.5 : 0.22, 3, 1);
             if (!root.glass)
@@ -96,29 +108,32 @@ Sheet {
             property string title
             property string body
             Text {
-                x: root.glass ? 18 : 44
-                y: 21
-                width: parent.width - 74
+                x: root.small ? 14 : root.glass ? 18 : 44
+                y: root.isChip ? Math.round((parent.height - height) / 2) : root.isMini ? 10 : 21
+                width: parent.width - (root.small ? 28 : 74)
                 elide: Text.ElideRight
                 textFormat: Text.PlainText
-                text: parent.title || (root.note ? "Note" : "Notes")
+                text: parent.title || (root.note ? (root.small ? parent.body.trim().split("\n")[0] || "Note" : "Note") : "No notes yet")
                 color: root.tone.ink
-                font { family: hand.name; pixelSize: 18 }
+                opacity: root.note ? 1 : 0.55
+                font { family: hand.name; pixelSize: root.small ? 16 : 18 }
             }
             Text {
-                x: 18
-                y: root.ruled + 3
-                width: parent.width - 34
-                height: parent.height - y - 8
+                visible: !root.isChip
+                x: root.isMini ? 14 : 18
+                y: root.isMini ? 39 : root.ruled + 3
+                width: parent.width - (root.isMini ? 28 : 34)
+                height: Math.max(0, parent.height - y - 8)
                 clip: true
-                wrapMode: Text.Wrap
+                wrapMode: root.isMini ? Text.NoWrap : Text.Wrap
+                elide: Text.ElideRight
                 textFormat: Text.PlainText
-                text: parent.body || (root.note ? "" : "Nothing written yet. Pick the Board layout to write.")
+                text: parent.body || (root.note ? "" : root.isMini ? "Pick Board to write" : "Nothing written yet. Pick the Board layout to write.")
                 color: root.tone.ink
-                opacity: 0.88
-                lineHeight: 22
-                lineHeightMode: Text.FixedHeight
-                font { family: hand.name; pixelSize: 15 }
+                opacity: root.note ? 0.85 : 0.45
+                lineHeight: root.isMini ? 1 : 22
+                lineHeightMode: root.isMini ? Text.ProportionalHeight : Text.FixedHeight
+                font { family: hand.name; pixelSize: root.isMini ? 14 : 15 }
             }
             TapHandler {
                 enabled: root.live

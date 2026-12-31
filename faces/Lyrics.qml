@@ -16,10 +16,14 @@ Sheet {
     }
     readonly property bool player: variant === "player"
     readonly property bool quote: variant === "quote"
-    readonly property bool page: !player && !quote
+    readonly property bool isChip: variant === "chip" || h < 60
+    readonly property bool isMini: !isChip && (variant === "mini" || h < 100)
+    readonly property bool isCompact: !isChip && !isMini && (variant === "compact" || w < 240)
+    readonly property bool small: isChip || isMini
+    readonly property bool page: !player && !quote && !isCompact && !small
     // Only the words, straight on the wallpaper.
     readonly property bool bare: page && settings.textOnly === true
-    readonly property bool standing: options.words === "standing"
+    readonly property bool standing: options.words === "standing" && !small && !isCompact
     readonly property bool timed: song.status === "synced"
     readonly property string note: {
         if (!live)
@@ -76,7 +80,9 @@ Sheet {
         face: root
         visible: !root.bare
         seed: 113
+        reach: root.small ? 14 : 26
         ear: root.page ? 15 : 0
+        corner: root.small ? 14 : 22
         marks: pen => {
             if (!root.page)
                 return;
@@ -147,6 +153,26 @@ Sheet {
                 return;
             const w = root.w, h = root.h, x = root.bare ? 14 : root.page ? 54 : root.side, room = w - x - 18;
             pen.part(3);
+            if (root.isChip) {
+                for (const dx of [0, 6])
+                    pen.stroke([16 + dx, h / 2 - 5, 13 + dx, h / 2, 14 + dx, h / 2 + 5], 3.4, 0.8, 0.3, 0.2);
+                pen.text(pen.fit(root.words, 15, w - 48), 32, h / 2 + 5, 15, 0.95);
+                return;
+            }
+            if (root.isMini) {
+                pen.text(pen.fit(Arctic.mediaTitle || "Lyrics", 12, w - 28), 14, 21, 12, 0.7);
+                const lines = pen.wrap(root.words, 15, w - 28, 2);
+                lines.forEach((l, i) => pen.text(l, 14, 44 + 19 * i, 15, 0.95));
+                return;
+            }
+            if (root.isCompact) {
+                pen.text(pen.fit(Arctic.mediaTitle || "Lyrics", 13, w - 28), 14, 25, 13, 0.72);
+                for (const dx of [0, 7])
+                    pen.stroke([18 + dx, 40, 14 + dx, 46, 15 + dx, 52], 4, 0.75, 0.3, 0.2);
+                const lines = pen.wrap(root.words, 18, w - 28, 4);
+                lines.forEach((l, i) => pen.text(l, 14, 72 + 23 * i, 18, 0.95));
+                return;
+            }
             if (!root.page) {
                 const head = [Arctic.mediaTitle || "Lyrics", Arctic.mediaArtist].filter(s => s).join("  ·  ");
                 pen.text(pen.fit(head, 13, room), x, root.quote ? h - 16 : 31, 13, 0.7);
