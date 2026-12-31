@@ -8,26 +8,40 @@ Sheet {
     id: root
 
     tip: -0.9
-    readonly property bool strip: h < 180
+    readonly property bool isTile: w <= 100 && h <= 100
+    readonly property bool isChip: h < 60
+    readonly property bool isMini: !isChip && !isTile && h < 100
+    readonly property bool isCompact: !isChip && !isTile && !isMini && w < 220
+    readonly property bool small: isTile || isChip || isMini
+    readonly property bool strip: !small && !isCompact && h < 180
     readonly property bool caption: settings.caption !== false || !Arctic.mediaTitle
     readonly property bool controls: settings.controls !== false
     readonly property string title: Arctic.mediaTitle || "Nothing playing"
     readonly property alias hasArt: picture.hasArt
     // The picture, and the lettering beside or below it.
-    readonly property int foot: strip ? 0 : (caption ? 46 : 0) + (controls ? 40 : 0)
-    readonly property rect frame: strip ? Qt.rect(14, 14, Math.min(h - 28, w - 200), h - 28) : Qt.rect(16, 16, w - 32, h - 32 - foot)
+    readonly property int foot: (strip || small) ? 0 : (caption ? (isCompact ? 34 : 46) : 0) + (controls ? (isCompact ? 34 : 40) : 0)
+    readonly property rect frame: isTile ? Qt.rect(10, 10, w - 20, h - 20)
+        : isChip ? Qt.rect(8, 8, h - 16, h - 16)
+        : isMini ? Qt.rect(12, 12, Math.min(h - 24, 52), Math.min(h - 24, 52))
+        : strip ? Qt.rect(14, 14, Math.min(h - 28, w - 200), h - 28)
+        : isCompact ? Qt.rect(14, 14, w - 28, Math.max(40, h - 28 - foot))
+        : Qt.rect(16, 16, w - 32, h - 32 - foot)
     readonly property string figures: [title, Arctic.mediaArtist, Arctic.mediaPlaying, caption, controls, hasArt].join("|")
     onFiguresChanged: Qt.callLater(words.redraw)
 
     // Middle of the three buttons, and how far apart they are.
-    readonly property real playX: strip ? frame.x + frame.width + 74 : w / 2
-    readonly property real playY: strip ? h - 30 : h - 28
-    readonly property int gap: 46
+    readonly property real playX: isMini || isChip ? w - (isChip ? 22 : 24)
+        : strip ? frame.x + frame.width + 74 : w / 2
+    readonly property real playY: isMini || isChip ? h / 2
+        : strip ? h - 30 : isCompact ? h - 22 : h - 28
+    readonly property int gap: isCompact ? 36 : 46
 
     Ground {
         face: root
         seed: 83
+        reach: root.small ? 14 : 26
         ear: 0
+        corner: root.small ? 14 : 22
     }
 
     CoverSketch {
@@ -61,29 +75,62 @@ Sheet {
         }
         ink: pen => {
             const w = root.w, h = root.h, f = root.frame;
+            if (root.isTile)
+                return;
             pen.part(3);
+            if (root.isMini || root.isChip) {
+                const x = f.x + f.width + 10, rightPad = root.controls ? (root.isChip ? 40 : 44) : 14;
+                const room = Math.max(24, w - x - rightPad);
+                if (root.isChip) {
+                    pen.text(pen.fit(root.title, 14, room), x, h / 2 + 5, 14, 0.94);
+                } else {
+                    const y = Arctic.mediaArtist ? h / 2 - 2 : h / 2 + 5;
+                    pen.text(pen.fit(root.title, 14, room), x, y, 14, 0.95);
+                    if (Arctic.mediaArtist)
+                        pen.text(pen.fit(Arctic.mediaArtist, 12, room), x, y + 16, 12, 0.74);
+                }
+                if (root.controls) {
+                    const px = root.playX, py = root.playY, pr = root.isChip ? 11 : 13;
+                    pen.part(5).stroke(root.ring(px, py, pr), 1.7, 0.9, 0.6, 0.1);
+                    if (Arctic.mediaPlaying) {
+                        pen.stroke([px - 3, py - 5, px - 3.2, py + 5], 2.8, 0.94, 0.2, 0.06);
+                        pen.stroke([px + 3.2, py - 5, px + 3, py + 5], 2.8, 0.94, 0.2, 0.06);
+                    } else {
+                        const t = [px - 3, py - 5, px + 5.5, py, px - 3, py + 5];
+                        pen.fill(t, root.tone.ink, 0.9);
+                        pen.edge(t[0], t[1], t[2], t[3], 1.2, 0.9, 1, 1);
+                        pen.edge(t[2], t[3], t[4], t[5], 1.2, 0.9, 1, 1);
+                    }
+                }
+                return;
+            }
             if (root.caption) {
-                const x = root.strip ? f.x + f.width + 16 : 18, room = w - x - 16, y = root.strip ? 34 : f.y + f.height + 24;
-                pen.text(pen.fit(root.title, 17, room), x, y, 17, 0.95);
-                pen.text(pen.fit(Arctic.mediaArtist, 14, room), x, y + 19, 14, 0.76);
+                const fsz = root.isCompact ? 14 : 17, asz = root.isCompact ? 12 : 14;
+                const x = root.strip ? f.x + f.width + 16 : (root.isCompact ? 14 : 18);
+                const room = w - x - (root.isCompact ? 14 : 16);
+                const y = root.strip ? 34 : f.y + f.height + (root.isCompact ? 18 : 24);
+                pen.text(pen.fit(root.title, fsz, room), x, y, fsz, 0.95);
+                if (!root.isCompact || Arctic.mediaArtist)
+                    pen.text(pen.fit(Arctic.mediaArtist, asz, room), x, y + (root.isCompact ? 14 : 19), asz, 0.76);
             }
             if (!root.controls)
                 return;
-            const x = root.playX, y = root.playY, g = root.gap;
+            const x = root.playX, y = root.playY, g = root.gap, pr = root.isCompact ? 12 : 15;
             pen.part(5);
             for (const side of [-1, 1]) {
-                const cx = x + side * g, t = [cx - side * 6, y - 6.5, cx + side * 4, y, cx - side * 6, y + 6.5];
+                const cx = x + side * g, s = root.isCompact ? 5 : 6.5;
+                const t = [cx - side * s, y - s, cx + side * (s * 0.65), y, cx - side * s, y + s];
                 pen.fill(t, root.tone.ink, 0.88);
                 pen.edge(t[0], t[1], t[2], t[3], 1.4, 0.9, 1, 1);
                 pen.edge(t[2], t[3], t[4], t[5], 1.4, 0.9, 1, 1);
-                pen.stroke([cx + side * 6, y - 7, cx + side * 6.4, y + 7], 2.4, 0.92, 0.2, 0.1);
+                pen.stroke([cx + side * s, y - s, cx + side * (s + 0.4), y + s], 2.2, 0.92, 0.2, 0.1);
             }
-            pen.stroke(root.ring(x, y, 15), 1.9, 0.9, 0.7, 0.1);
+            pen.stroke(root.ring(x, y, pr), 1.9, 0.9, 0.7, 0.1);
             if (Arctic.mediaPlaying) {
-                pen.stroke([x - 4, y - 6.5, x - 4.2, y + 6.5], 3.4, 0.94, 0.2, 0.06);
-                pen.stroke([x + 4.2, y - 6.5, x + 4, y + 6.5], 3.4, 0.94, 0.2, 0.06);
+                pen.stroke([x - 3.8, y - 6, x - 4, y + 6], 3.2, 0.94, 0.2, 0.06);
+                pen.stroke([x + 4, y - 6, x + 3.8, y + 6], 3.2, 0.94, 0.2, 0.06);
             } else {
-                const t = [x - 4, y - 7, x + 7.5, y, x - 4, y + 7];
+                const t = [x - 3.5, y - 6.5, x + 7, y, x - 3.5, y + 6.5];
                 pen.fill(t, root.tone.ink, 0.9);
                 pen.edge(t[0], t[1], t[2], t[3], 1.4, 0.9, 1, 1);
                 pen.edge(t[2], t[3], t[4], t[5], 1.4, 0.9, 1, 1);
@@ -111,16 +158,28 @@ Sheet {
     }
     Press {
         spot: -root.gap
+        visible: root.controls && !root.small
         Accessible.name: "Previous"
         onClicked: Arctic.mediaPrevious()
     }
     Press {
+        visible: root.controls && !root.isTile
         Accessible.name: Arctic.mediaPlaying ? "Pause" : "Play"
         onClicked: Arctic.mediaToggle()
     }
     Press {
         spot: root.gap
+        visible: root.controls && !root.small
         Accessible.name: "Next"
         onClicked: Arctic.mediaNext()
+    }
+    MouseArea {
+        anchors.fill: parent
+        visible: root.isTile
+        enabled: root.live
+        cursorShape: Qt.PointingHandCursor
+        Accessible.role: Accessible.Button
+        Accessible.name: Arctic.mediaPlaying ? "Pause" : "Play"
+        onClicked: Arctic.mediaToggle()
     }
 }

@@ -10,11 +10,12 @@ Sheet {
     readonly property string view: variant || "card"
     readonly property bool folders: view === "parts" || view === "list"
     readonly property bool drives: view === "drives"
+    readonly property bool small: !folders && !drives && h < 100
     readonly property var parts: folders ? disk.largest(3) : []
     readonly property var disks: drives ? disk.list.slice(0, 3) : []
     readonly property string figures: folders ? disk.measured + JSON.stringify(parts.map(p => [p.name, size(p.used)]))
         : drives ? JSON.stringify(disks.map(d => [d.name, size(d.used), size(d.total)]))
-        : Math.round(stats.disk * 100) + size(stats.diskUsedGb * 1073741824)
+        : Math.round(stats.disk * 100) + size(stats.diskUsedGb * 1073741824) + (settings.meter ?? "")
     onFiguresChanged: Qt.callLater(face.redraw)
 
     function size(bytes: real): string {
@@ -34,6 +35,9 @@ Sheet {
     Ground {
         face: root
         seed: 67
+        reach: root.small ? 14 : 26
+        ear: root.small ? 0 : 15
+        corner: root.small ? 14 : 22
     }
 
     Marks {
@@ -87,11 +91,35 @@ Sheet {
                 root.disks.forEach((d, i) => pen.part(60 + i).bar(18, 40 + step * i + step * 0.5, w - 36, Math.min(12, step * 0.3), d.used / d.total));
                 return;
             }
+            if (root.small) {
+                if (w > 100) {
+                    const bw = w - 28, bh = h < 60 ? 6 : 9, by = h - (h < 60 ? 14 : 21);
+                    if (root.settings.meter === "pills") {
+                        const count = Math.max(5, Math.floor(bw / 13)), step = bw / count;
+                        for (let i = 0; i < count; i++)
+                            pen.part(30).bar(14 + i * step, by, step - 4, bh, i < Math.round(stats.disk * count) ? 1 : 0);
+                    } else {
+                        pen.part(30).bar(14, by, bw, bh, stats.disk);
+                    }
+                }
+                return;
+            }
             pen.part(30).bar(18, h - 54, w - 36, 15, stats.disk);
         }
         ink: pen => {
             const w = root.w, h = root.h;
             pen.part(10);
+            if (root.small) {
+                const chip = h < 60, tile = w <= 100, ready = stats.diskTotalGb > 0;
+                const value = ready ? String(Math.round(stats.disk * 100)) : "-";
+                pen.text(tile ? "Disk" : "Storage", tile ? 12 : 15, chip ? 23 : 25, 13, 0.85);
+                const size = tile ? 28 : chip ? 17 : 25;
+                const nx = tile ? 13 : w - 34 - value.length * size * 0.72;
+                const nw = pen.number(value, nx, tile ? 36 : chip ? 9 : 13, size, size * 0.115);
+                if (ready)
+                    pen.text("%", nx + nw + 4, tile ? 63 : chip ? 26 : 37, 13, 0.75);
+                return;
+            }
             pen.text(root.drives ? "Drives" : "Storage", 18, 31, 16, 0.92);
             if (root.folders) {
                 if (!disk.measured) {

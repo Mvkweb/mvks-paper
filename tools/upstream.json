@@ -1,5 +1,5 @@
 {
- "api": "1.2",
+ "api": "1.3",
  "icons": [
   "apps",
   "arctic",
@@ -25,6 +25,7 @@
   "dot",
   "dot-used",
   "droplet",
+  "floppy-disk",
   "gamepad",
   "gear",
   "globe",
@@ -70,6 +71,7 @@
   "speaker-with-three-sound-waves",
   "stop",
   "text",
+  "thermometer",
   "three-networked-computers",
   "trash",
   "umbrella",
@@ -112,8 +114,12 @@
     "haze"
    ],
    "variants": [
+    "chip",
     "clear",
+    "compact",
+    "mini",
     "month",
+    "tile",
     "wide"
    ]
   },
@@ -124,8 +130,12 @@
    ],
    "variants": [
     "art",
+    "chip",
+    "compact",
+    "mini",
     "poster",
-    "strip"
+    "strip",
+    "tile"
    ]
   },
   "cpu": {
@@ -145,8 +155,11 @@
     "dither"
    ],
    "variants": [
+    "chip",
     "day",
+    "mini",
     "strip",
+    "tile",
     "week"
    ]
   },
@@ -175,8 +188,13 @@
     "sunlit"
    ],
    "variants": [
+    "chip",
     "clear",
+    "compact",
     "globe",
+    "mini",
+    "slim",
+    "tile",
     "wide"
    ]
   },
@@ -190,6 +208,7 @@
     "chip",
     "compact",
     "mini",
+    "slim",
     "tile",
     "wide"
    ]
@@ -201,7 +220,10 @@
   "lyrics": {
    "settings": [],
    "variants": [
+    "chip",
+    "compact",
     "lines",
+    "mini",
     "player",
     "quote"
    ]
@@ -209,7 +231,11 @@
   "music": {
    "settings": [],
    "variants": [
+    "chip",
+    "compact",
     "jewel",
+    "mini",
+    "tile",
     "turntable"
    ]
   },
@@ -228,7 +254,9 @@
    "settings": [],
    "variants": [
     "board",
-    "compact"
+    "chip",
+    "compact",
+    "mini"
    ]
   },
   "pixel": {
@@ -238,6 +266,9 @@
     "shadow"
    ],
    "variants": [
+    "chip",
+    "compact",
+    "mini",
     "poster",
     "row",
     "stack",
@@ -253,12 +284,21 @@
     "badge",
     "banner",
     "card",
-    "strip"
+    "chip",
+    "compact",
+    "mini",
+    "strip",
+    "tile"
    ]
   },
   "prompt": {
    "settings": [],
-   "variants": []
+   "variants": [
+    "card",
+    "compact",
+    "mini",
+    "slim"
+   ]
   },
   "ram": {
    "settings": [],
@@ -279,15 +319,22 @@
    "settings": [],
    "variants": [
     "card",
-    "compact"
+    "chip",
+    "compact",
+    "mini",
+    "slim",
+    "tile"
    ]
   },
   "todo": {
    "settings": [],
    "variants": [
+    "chip",
     "compact",
     "glance",
-    "list"
+    "list",
+    "mini",
+    "tile"
    ]
   },
   "weather": {
@@ -295,9 +342,13 @@
     "sky"
    ],
    "variants": [
+    "chip",
     "compact",
     "forecast",
+    "mini",
+    "slim",
     "split",
+    "tile",
     "wide"
    ]
   }
